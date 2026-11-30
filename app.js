@@ -1,5 +1,5 @@
 // ========================================
-// ボランティア診断
+// ボランティア診断（背景同化バージョン）
 // Q1〜Q12の画像をimagesフォルダから読み込む
 // ========================================
 
@@ -304,6 +304,9 @@ function showScreen(id) {
   const isQuiz = id === "quiz-screen";
   const isStart = id === "start-screen";
 
+  $("quiz-bg").classList.toggle("hidden", !isQuiz);
+  document.body.classList.toggle("quiz-bg-mode", isQuiz);
+
   $("brand-subtitle").classList.toggle("hidden", isQuiz);
   $("header-progress").classList.toggle("hidden", !isQuiz);
   $("header-back-btn").style.visibility = isStart ? "hidden" : "visible";
@@ -319,6 +322,25 @@ function renderProgressDots() {
     dot.className = "dot" + (i === currentIndex ? " active" : i < currentIndex ? " done" : "");
     wrap.appendChild(dot);
   }
+}
+
+// ========================================
+// 背景イラストの切り替え
+// ========================================
+
+function updateBackgroundIllustration(imagePath) {
+  const bg = $("quiz-bg");
+  const testImg = new Image();
+
+  testImg.onload = () => {
+    bg.style.backgroundImage = `url("${imagePath}")`;
+  };
+
+  testImg.onerror = () => {
+    bg.style.backgroundImage = "linear-gradient(160deg, #dff4ff 0%, #fff4f8 50%, #f1f8e9 100%)";
+  };
+
+  testImg.src = imagePath;
 }
 
 // ========================================
@@ -339,21 +361,8 @@ function renderQuestion() {
   $("question-number").textContent = `Q${currentIndex + 1}`;
   $("question-text").textContent = q.text;
 
-  // 画像を表示する
-  const inner = $("illustration-inner");
-  inner.innerHTML = "";
-
-  const img = document.createElement("img");
-  img.src = q.illustration;
-  img.alt = q.label;
-  img.className = "question-image";
-
-  img.onerror = () => {
-    inner.innerHTML =
-      `<div class="scene-label">画像が見つかりません：${q.illustration}</div>`;
-  };
-
-  inner.appendChild(img);
+  // 背景にイラストを同化させて表示
+  updateBackgroundIllustration(q.illustration);
 
   // 回答ボタンを作る（1〜4の番号＋ハート付き）
   $("choices").innerHTML = "";

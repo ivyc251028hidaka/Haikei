@@ -9,6 +9,9 @@
 </head>
 
 <body>
+<!-- 質問画面の背景イラストレイヤー -->
+<div id="quiz-bg" class="quiz-bg hidden" aria-hidden="true"></div>
+
 <main class="app">
 
 <header class="brand" id="app-header">
@@ -52,16 +55,15 @@
   </div>
 </section>
 
-<!-- 質問画面（スクロール無し1画面レイアウト） -->
+<!-- 質問画面（背景同化・スクロール無し1画面レイアウト） -->
 <section id="quiz-screen" class="panel quiz-panel hidden">
   <div class="question-heading">
     <div class="question-number" id="question-number">Q1</div>
     <h2 id="question-text"></h2>
   </div>
 
-  <div class="illustration-frame">
-    <div class="illustration-inner" id="illustration-inner"></div>
-  </div>
+  <!-- 中央の背景イラストを見せるための余白エリア -->
+  <div class="bg-spacer" aria-hidden="true"></div>
 
   <div class="choices" id="choices"></div>
 </section>
