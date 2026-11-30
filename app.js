@@ -1,8 +1,12 @@
-// ========================================
-// ボランティア診断（背景同化バージョン）
-// Q1〜Q12の画像をimagesフォルダから読み込む
-// ========================================
-
+// =========================================================
+// 【1. 質問データ（Q1〜Q12）】
+// ---------------------------------------------------------
+// ・質問文を変えたい   → text: "..." を書き換える
+// ・画像を変えたい     → illustration: "images/〇〇.png" を書き換える
+// ・選択肢を変えたい   → choices の中の text を書き換える
+// ・配点・タイプ変更   → type: "A"〜"H"、score: 数字 を書き換える
+// ・質問を増やす/減らす→ この配列に { ... } を追加・削除すれば自動で1/13などに変わる
+// =========================================================
 const questions = [
   {
     text: "友達がたくさんの荷物を持って歩いています。あなたならどうする？",
@@ -138,10 +142,11 @@ const questions = [
   }
 ];
 
-// ========================================
-// 診断タイプ
-// ========================================
-
+// =========================================================
+// 【2. 診断タイプ（A〜Hの8種類）の定義】
+// ---------------------------------------------------------
+// 結果画面に表示される称号・説明・特徴・おすすめ活動の内容。
+// =========================================================
 const types = {
   A: {
     name: "活気あふれる街頭・イベントタイプ",
@@ -209,6 +214,7 @@ const types = {
   }
 };
 
+// レーダーチャートと横棒グラフに表示する短縮名（4文字以内が見やすい）
 const shortTypeNames = {
   A: "イベント",
   B: "子ども",
@@ -220,10 +226,9 @@ const shortTypeNames = {
   H: "医療"
 };
 
-// ========================================
-// Q13：やってみたいボランティア
-// ========================================
-
+// =========================================================
+// 【3. Q13（やってみたいボランティア）の選択肢と外部リンク集】
+// =========================================================
 const interestOptions = [
   { type: "A", emoji: "🎪", text: "イベント運営・会場づくり" },
   { type: "B", emoji: "😊", text: "子どもと遊ぶ・人と交流する" },
@@ -235,6 +240,7 @@ const interestOptions = [
   { type: "H", emoji: "🫶", text: "高齢者や支援が必要な人と関わる" }
 ];
 
+// 結果画面の下部に表示するタイプ別おすすめURL（増やしたい場合は配列に { title, desc, url } を追加）
 const typeLinks = {
   A: [{
     title: "イベント・地域活動のボランティア",
@@ -285,17 +291,18 @@ const typeLinks = {
   ]
 };
 
-// ========================================
-// 画面の状態
-// ========================================
+// =========================================================
+// 【4. 画面の状態管理＆画面切り替え処理】
+// =========================================================
+let currentIndex = 0;                          // 今何問目を表示しているか（0 = Q1、11 = Q12）
+const answers = Array(questions.length).fill(null); // 各質問で選んだ選択肢の番号（0〜3）を保存
+let selectedInterest = null;                   // Q13で選んだタイプ（"A"〜"H"）
+let autoNextTimer = null;                      // 選択後に自動で次の問題へ進むタイマー
 
-let currentIndex = 0;
-const answers = Array(questions.length).fill(null);
-let selectedInterest = null;
-let autoNextTimer = null;
-
+// document.getElementById("...") を短く書くための便利関数
 const $ = id => document.getElementById(id);
 
+// 指定したIDの画面だけを表示し、他の画面を隠す関数
 function showScreen(id) {
   ["start-screen", "quiz-screen", "interest-screen", "result-screen"].forEach(x => {
     $(x).classList.toggle("hidden", x !== id);
@@ -304,9 +311,11 @@ function showScreen(id) {
   const isQuiz = id === "quiz-screen";
   const isStart = id === "start-screen";
 
+  // 質問画面のときだけ背景イラストレイヤー（quiz-bg）を有効にする
   $("quiz-bg").classList.toggle("hidden", !isQuiz);
   document.body.classList.toggle("quiz-bg-mode", isQuiz);
 
+  // 質問画面ではサブタイトルを隠して進捗ドットバーを出し、スタート画面では「‹ もどる」を隠す
   $("brand-subtitle").classList.toggle("hidden", isQuiz);
   $("header-progress").classList.toggle("hidden", !isQuiz);
   $("header-back-btn").style.visibility = isStart ? "hidden" : "visible";
@@ -314,28 +323,31 @@ function showScreen(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// ヘッダーの進捗ドット（●─●─●）を問題数分だけ作る関数
 function renderProgressDots() {
   const wrap = $("progress-dots");
   wrap.innerHTML = "";
   for (let i = 0; i < questions.length; i++) {
     const dot = document.createElement("span");
+    // 現在の問題には active、回答済みの問題には done クラスを付ける
     dot.className = "dot" + (i === currentIndex ? " active" : i < currentIndex ? " done" : "");
     wrap.appendChild(dot);
   }
 }
 
-// ========================================
-// 背景イラストの切り替え
-// ========================================
-
+// =========================================================
+// 【5. 背景イラストの切り替え処理】
+// =========================================================
 function updateBackgroundIllustration(imagePath) {
   const bg = $("quiz-bg");
   const testImg = new Image();
 
+  // 画像が正しく読み込めたら背景にセットする
   testImg.onload = () => {
     bg.style.backgroundImage = `url("${imagePath}")`;
   };
 
+  // 万が一画像ファイルが見つからない時はパステルグラデーションにする
   testImg.onerror = () => {
     bg.style.backgroundImage = "linear-gradient(160deg, #dff4ff 0%, #fff4f8 50%, #f1f8e9 100%)";
   };
@@ -343,10 +355,9 @@ function updateBackgroundIllustration(imagePath) {
   testImg.src = imagePath;
 }
 
-// ========================================
-// 質問画面の表示
-// ========================================
-
+// =========================================================
+// 【6. 質問画面（Q1〜Q12）の描画とタップ時の自動遷移】
+// =========================================================
 function renderQuestion() {
   if (autoNextTimer) {
     clearTimeout(autoNextTimer);
@@ -355,16 +366,16 @@ function renderQuestion() {
 
   const q = questions[currentIndex];
 
+  // 「1/12」「Q1」と質問文を更新
   $("step-label").textContent = `${currentIndex + 1}/${questions.length}`;
   renderProgressDots();
-
   $("question-number").textContent = `Q${currentIndex + 1}`;
   $("question-text").textContent = q.text;
 
-  // 背景にイラストを同化させて表示
+  // 背景イラストを更新
   updateBackgroundIllustration(q.illustration);
 
-  // 回答ボタンを作る（1〜4の番号＋ハート付き）
+  // 4つの選択肢ボタンを生成
   $("choices").innerHTML = "";
 
   q.choices.forEach((choice, index) => {
@@ -375,6 +386,7 @@ function renderQuestion() {
     b.className = "choice" + (isSelected ? " selected" : "");
     b.setAttribute("aria-pressed", isSelected ? "true" : "false");
 
+    // ボタンの中のHTML（左の番号丸・真ん中の文字・右のハートアイコン）
     b.innerHTML = `
       <span class="choice-num">${index + 1}</span>
       <span class="choice-text"></span>
@@ -387,16 +399,18 @@ function renderQuestion() {
 
     b.querySelector(".choice-text").textContent = choice.text;
 
+    // 選択肢をタップした時の動き
     b.addEventListener("click", () => {
       answers[currentIndex] = index;
 
-      // タップした選択肢をピンク表示に切り替え
+      // 選んだ選択肢だけピンク色（selected）にする
       document.querySelectorAll("#choices .choice").forEach((el, idx) => {
         el.classList.toggle("selected", idx === index);
         el.setAttribute("aria-pressed", idx === index ? "true" : "false");
       });
 
-      // 0.36秒後に自動で次の質問へ遷移
+      // ピンク色の選択演出を見せたあと、0.36秒後に自動で次の質問へ進む
+      // ※待ち時間を変えたい場合は最後の「360」（ミリ秒）を変更する
       if (autoNextTimer) clearTimeout(autoNextTimer);
       autoNextTimer = setTimeout(() => {
         if (currentIndex < questions.length - 1) {
@@ -413,24 +427,17 @@ function renderQuestion() {
   });
 }
 
-// ========================================
-// Q13の表示
-// ========================================
-
+// =========================================================
+// 【7. Q13（やってみたいボランティア）画面の描画】
+// =========================================================
 function renderInterests() {
   $("interest-grid").innerHTML = "";
 
   interestOptions.forEach(o => {
     const b = document.createElement("button");
     b.type = "button";
-
-    b.className =
-      "interest-option" + (selectedInterest === o.type ? " selected" : "");
-
-    b.setAttribute(
-      "aria-pressed",
-      selectedInterest === o.type ? "true" : "false"
-    );
+    b.className = "interest-option" + (selectedInterest === o.type ? " selected" : "");
+    b.setAttribute("aria-pressed", selectedInterest === o.type ? "true" : "false");
 
     const s = document.createElement("span");
     s.textContent = o.emoji;
@@ -440,6 +447,7 @@ function renderInterests() {
 
     b.append(s, t);
 
+    // 同じボタンをもう一度押すと選択解除できる
     b.addEventListener("click", () => {
       selectedInterest = selectedInterest === o.type ? null : o.type;
       renderInterests();
@@ -449,20 +457,18 @@ function renderInterests() {
   });
 }
 
-// ========================================
-// 点数計算
-// 選んだ選択肢に設定された score の点数を加算
-// ========================================
-
+// =========================================================
+// 【8. 点数計算＆1位タイプの判定】
+// =========================================================
 function calculateScores() {
   const scores = {
     A: 0, B: 0, C: 0, D: 0,
     E: 0, F: 0, G: 0, H: 0
   };
 
+  // Q1〜Q12の回答を順番にたどり、対応するタイプに score を足していく
   answers.forEach((answer, i) => {
     if (answer === null) return;
-
     const choice = questions[i].choices[answer];
     scores[choice.type] += Number(choice.score) || 0;
   });
@@ -470,22 +476,22 @@ function calculateScores() {
   return scores;
 }
 
+// 点数が一番高いタイプ（"A"〜"H"）を返す
 function getWinningType(scores) {
   return Object.keys(scores)
     .sort((a, b) => scores[b] - scores[a])[0];
 }
 
-// ========================================
-// レーダーチャート
-// ========================================
-
+// =========================================================
+// 【9. 8角形レーダーチャートの描画（Canvas）】
+// =========================================================
 function drawRadar(scores) {
   const c = $("radar-chart");
   const ctx = c.getContext("2d");
 
   const w = 440;
   const h = 400;
-  const dpr = window.devicePixelRatio || 1;
+  const dpr = window.devicePixelRatio || 1; // スマホの高精細画面でもぼやけないようにする倍率
 
   c.width = w * dpr;
   c.height = h * dpr;
@@ -498,6 +504,7 @@ function drawRadar(scores) {
   const cy = h / 2 + 3;
   const radius = 116;
 
+  // 最大点数に合わせてチャートの目盛り上限を自動調整
   const max = Math.max(6, ...Object.values(scores));
   const scale = Math.ceil(max / 3) * 3;
 
@@ -506,24 +513,21 @@ function drawRadar(scores) {
     y: cy + Math.sin(-Math.PI / 2 + i * 2 * Math.PI / 8) * r
   });
 
-  // 目盛り
+  // 背景のクモの巣（4重の八角形）を描画
   for (let ring = 1; ring <= 4; ring++) {
     ctx.beginPath();
-
     keys.forEach((_, i) => {
       const p = point(i, radius * ring / 4);
       i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
     });
-
     ctx.closePath();
     ctx.strokeStyle = "#eadfe8";
     ctx.stroke();
   }
 
-  // 軸とタイプ名
+  // 中心からの軸線と、外側のラベル文字（イベント・子ども等）を描画
   keys.forEach((key, i) => {
     const p = point(i, radius);
-
     ctx.beginPath();
     ctx.moveTo(cx, cy);
     ctx.lineTo(p.x, p.y);
@@ -531,7 +535,6 @@ function drawRadar(scores) {
     ctx.stroke();
 
     const lp = point(i, radius + 26);
-
     ctx.fillStyle = "#5d5360";
     ctx.font = "12px Yu Gothic, sans-serif";
     ctx.textAlign = "center";
@@ -539,14 +542,12 @@ function drawRadar(scores) {
     ctx.fillText(shortTypeNames[key], lp.x, lp.y);
   });
 
-  // スコアの形
+  // ユーザーの点数を結んだピンクの塗りつぶし領域を描画
   ctx.beginPath();
-
   keys.forEach((key, i) => {
     const p = point(i, radius * scores[key] / scale);
     i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
   });
-
   ctx.closePath();
   ctx.fillStyle = "rgba(241,142,175,.3)";
   ctx.strokeStyle = "#dd789d";
@@ -554,9 +555,9 @@ function drawRadar(scores) {
   ctx.fill();
   ctx.stroke();
 
+  // 各頂点の丸ポチを描画
   keys.forEach((key, i) => {
     const p = point(i, radius * scores[key] / scale);
-
     ctx.beginPath();
     ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
     ctx.fillStyle = "#dd789d";
@@ -564,36 +565,34 @@ function drawRadar(scores) {
   });
 }
 
-// ========================================
-// 診断結果の表示
-// ========================================
-
+// =========================================================
+// 【10. 診断結果画面の組み立て】
+// =========================================================
 function renderResult() {
   const scores = calculateScores();
   const winner = getWinningType(scores);
   const type = types[winner];
 
+  // 1位タイプのタイトル・名前・説明・絵文字をセット
   $("result-title").textContent = type.title;
   $("result-type-name").textContent = type.name;
   $("result-description").textContent = type.description;
   $("result-character").textContent = type.emoji;
 
+  // 特徴タグ（3つ）を生成
   $("feature-list").innerHTML = "";
-
   type.features.forEach(x => {
     const li = document.createElement("li");
     li.textContent = x;
     $("feature-list").appendChild(li);
   });
 
+  // 8タイプ分の横棒グラフを生成
   $("score-list").innerHTML = "";
-
   const max = Math.max(1, ...Object.values(scores));
-
   Object.entries(scores).forEach(([key, score]) => {
     const row = document.createElement("div");
     row.className = "score-row";
-
     row.innerHTML = `
       <strong>${shortTypeNames[key]}</strong>
       <div class="score-track">
@@ -601,14 +600,11 @@ function renderResult() {
       </div>
       <span>${score}点</span>
     `;
-
     $("score-list").appendChild(row);
   });
 
-  const selected = interestOptions.find(
-    x => x.type === selectedInterest
-  );
-
+  // Q13の回答と気質から見たおすすめを並べて表示
+  const selected = interestOptions.find(x => x.type === selectedInterest);
   const note = $("interest-note").value.trim();
 
   $("interest-result").textContent = selected
@@ -618,11 +614,11 @@ function renderResult() {
   $("recommended-result").textContent =
     `${type.emoji} ${type.name}：${type.volunteer}`;
 
+  // タイプ別おすすめリンクカードを生成
   $("type-links-intro").textContent =
     `「${type.name}」に関連する活動紹介ページだよ。${type.volunteer}などに興味があれば、リンク先で内容を確認してみてね。`;
 
   $("type-links").innerHTML = "";
-
   (typeLinks[winner] || []).forEach(item => {
     const box = document.createElement("div");
     box.className = "url-box";
@@ -649,16 +645,18 @@ function renderResult() {
   showScreen("result-screen");
 }
 
-// ========================================
-// ボタンの動作
-// ========================================
+// =========================================================
+// 【11. 各種ボタンのクリック動作登録】
+// =========================================================
 
+// スタートボタン → Q1から診断開始
 $("start-btn").addEventListener("click", () => {
   currentIndex = 0;
   renderQuestion();
   showScreen("quiz-screen");
 });
 
+// 左上の「‹ もどる」ボタン → 1つ前の質問または前の画面に戻る
 $("header-back-btn").addEventListener("click", () => {
   if (autoNextTimer) {
     clearTimeout(autoNextTimer);
@@ -681,14 +679,17 @@ $("header-back-btn").addEventListener("click", () => {
   }
 });
 
+// Q13画面の下部「← もどる」ボタン → Q12に戻る
 $("interest-back-btn").addEventListener("click", () => {
   currentIndex = questions.length - 1;
   renderQuestion();
   showScreen("quiz-screen");
 });
 
+// 「診断結果を見る →」ボタン → 結果計算＆表示
 $("show-result-btn").addEventListener("click", renderResult);
 
+// 「もう一度診断する ↻」ボタン → 回答データをすべてリセットして最初に戻る
 $("restart-btn").addEventListener("click", () => {
   currentIndex = 0;
   answers.fill(null);
@@ -697,15 +698,17 @@ $("restart-btn").addEventListener("click", () => {
   showScreen("start-screen");
 });
 
+// 「結果を印刷する」ボタン
 $("print-btn").addEventListener("click", () => {
   window.print();
 });
 
+// 画面の向きやウィンドウサイズが変わった時にレーダーチャートを描き直す
 window.addEventListener("resize", () => {
   if (!$("result-screen").classList.contains("hidden")) {
     drawRadar(calculateScores());
   }
 });
 
-// 初期表示
+// ページを開いた直後はスタート画面を表示する
 showScreen("start-screen");

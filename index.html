@@ -2,44 +2,67 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<!-- スマホの画面幅にぴったり合わせ、ノッチや下部バーの領域（viewport-fit=cover）にも対応させる設定 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- スマホのブラウザ上部の色（ステータスバー付近の色）を指定。ヘッダーの水色と合わせている -->
 <meta name="theme-color" content="#d8f2ff">
+<!-- ブラウザのタブに表示されるタイトル -->
 <title>ボランティア診断</title>
+<!-- デザインファイル（style.css）の読み込み -->
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-<!-- 質問画面の背景イラストレイヤー -->
+<!-- =========================================================
+     【質問画面の背景イラストレイヤー】
+     Q1〜Q12の画面のときだけ表示され、画面全体にイラストを敷く箱。
+     ※画像の切り替えは app.js が自動で行う。
+     ========================================================= -->
 <div id="quiz-bg" class="quiz-bg hidden" aria-hidden="true"></div>
 
+<!-- アプリ全体の表示枠（PCでは最大幅760pxで中央寄せになる） -->
 <main class="app">
 
+<!-- =========================================================
+     【共通ヘッダー】全画面の上部に表示されるタイトル帯
+     ========================================================= -->
 <header class="brand" id="app-header">
+  <!-- 左上の「‹（もどる）」丸ボタン。スタート画面では app.js によって隠される -->
   <button type="button" class="brand-mark" id="header-back-btn" aria-label="もどる">‹</button>
+  <!-- タイトル文字（変えたい場合はここを書き換える） -->
   <h1>ボランティア診断</h1>
+  <!-- スタート画面・Q13・結果画面で表示されるサブタイトル -->
   <p id="brand-subtitle">あなたの「人を助ける気質」を見つけよう</p>
+  <!-- 質問画面（Q1〜Q12）のときだけ表示される進捗ドットバーと「1/12」表示 -->
   <div class="header-progress hidden" id="header-progress">
     <div class="progress-dots" id="progress-dots"></div>
     <span class="step-count" id="step-label">1/12</span>
   </div>
 </header>
 
-<!-- 最初の画面 -->
+<!-- =========================================================
+     【画面① スタート画面】最初に表示されるトップページ
+     ※他の画面に切り替わると class="hidden" が付いて非表示になる
+     ========================================================= -->
 <section id="start-screen" class="panel">
   <h2>あなたに合うボランティアを見つけてみよう！</h2>
 
+  <!-- スタート画面のメインイラスト枠 -->
   <div class="image-frame">
     <div class="image-area">
+      <!-- 画像が読み込めなかった時や読み込み中に表示される仮の絵文字 -->
       <div class="image-placeholder">
         <span class="emoji">🤝🌷</span>
         <small>あなたらしい助け方を見つけよう</small>
       </div>
+      <!-- スタート画面の画像。別の画像にしたい場合は src="..." のファイル名を変える -->
       <img src="images/画像1.png"
            alt="ボランティア診断のメインイラスト"
            onerror="this.style.display='none'">
     </div>
   </div>
 
+  <!-- 診断の説明文（自由に書き換えOK） -->
   <p>
     日常の中で、あなたがどんなふうに人を助けることが多いかをもとに診断するよ。
     正解・不正解はないので、いつもの自分に近いものを選んでね。
@@ -50,25 +73,35 @@
     最後の質問は診断の点数には入りません。
   </p>
 
+  <!-- 診断スタートボタン -->
   <div class="nav-row" style="justify-content:flex-end">
     <button class="btn btn-primary" id="start-btn">診断をはじめる →</button>
   </div>
 </section>
 
-<!-- 質問画面（背景同化・スクロール無し1画面レイアウト） -->
+<!-- =========================================================
+     【画面② 質問画面（Q1〜Q12）】
+     背景イラストの上に「質問見出し」と「4つの選択肢」を浮かべる画面。
+     中身（質問文や選択肢の文字）は app.js が自動で書き換える。
+     ========================================================= -->
 <section id="quiz-screen" class="panel quiz-panel hidden">
+  <!-- 上部の質問ボックス（Q番号バッジ＋質問文） -->
   <div class="question-heading">
     <div class="question-number" id="question-number">Q1</div>
     <h2 id="question-text"></h2>
   </div>
 
-  <!-- 中央の背景イラストを見せるための余白エリア -->
+  <!-- 中央の背景イラスト（キャラクターの顔など）を見せるための透明な余白 -->
   <div class="bg-spacer" aria-hidden="true"></div>
 
+  <!-- 下部に並ぶ4つの選択肢ボタン（app.js が自動で4つ生成する） -->
   <div class="choices" id="choices"></div>
 </section>
 
-<!-- Q13 -->
+<!-- =========================================================
+     【画面③ Q13（やってみたいボランティア選択画面）】
+     12問回答したあとに表示されるアンケート画面（採点には影響しない）
+     ========================================================= -->
 <section id="interest-screen" class="panel hidden">
   <div class="eyebrow">
     <span>Q13 / 13</span>
@@ -82,21 +115,26 @@
     あなたのやりたいことと気質の傾向を比べるための参考にします。
   </p>
 
+  <!-- 8種類のボランティア選択ボタン（app.js の interestOptions から自動生成） -->
   <div class="interest-grid" id="interest-grid"></div>
 
+  <!-- 自由記述欄 -->
   <label for="interest-note" style="display:block;margin:10px 0 4px;font-weight:700">
     ほかにやってみたいこと（任意）
   </label>
-
   <textarea id="interest-note" placeholder="例：地域のお祭りの準備をしてみたい"></textarea>
 
+  <!-- もどるボタン・結果を見るボタン -->
   <div class="nav-row">
     <button class="btn btn-ghost" id="interest-back-btn">← もどる</button>
     <button class="btn btn-primary" id="show-result-btn">診断結果を見る →</button>
   </div>
 </section>
 
-<!-- 結果画面 -->
+<!-- =========================================================
+     【画面④ 診断結果画面】
+     タイプ名・説明・レーダーチャート・おすすめリンクを表示する画面
+     ========================================================= -->
 <section id="result-screen" class="panel hidden">
   <div class="eyebrow">
     <span>診断結果</span>
@@ -104,6 +142,7 @@
   </div>
 
   <div class="result-top">
+    <!-- 左側（スマホでは上側）：診断されたタイプ名と説明 -->
     <div>
       <h2 class="result-title" id="result-title"></h2>
       <p class="result-sub" id="result-type-name"></p>
@@ -111,6 +150,7 @@
       <div class="result-character" id="result-character"></div>
     </div>
 
+    <!-- 右側（スマホでは下側）：8角形のレーダーチャート -->
     <div>
       <h3 class="section-title" style="margin-top:0">タイプ別スコア</h3>
       <canvas id="radar-chart" width="440" height="400" style="width:100%;height:auto"></canvas>
@@ -118,9 +158,11 @@
     </div>
   </div>
 
+  <!-- 向いている人の特徴タグ一覧 -->
   <h3 class="section-title">あるとよい能力・向いている人の特徴</h3>
   <ul class="feature-list" id="feature-list"></ul>
 
+  <!-- 8タイプそれぞれの点数と横棒グラフ -->
   <h3 class="section-title">結果のポイント配分</h3>
   <p class="small">
     Q1〜Q12の回答ごとに、対応するカテゴリーへ点数を加算しています。
@@ -128,6 +170,7 @@
   </p>
   <div class="score-list" id="score-list"></div>
 
+  <!-- Q13で選んだ「やりたいこと」と診断結果の比較カード -->
   <h3 class="section-title">あなたの「やりたい」とおすすめ</h3>
   <div class="compare">
     <div class="compare-card">
@@ -140,6 +183,7 @@
     </div>
   </div>
 
+  <!-- 外部リンク集（全国サイト＋タイプ別おすすめサイト） -->
   <h3 class="section-title">ボランティアを探してみよう</h3>
   <div class="url-box">
     <p>地域のボランティア情報を探すことができます。</p>
@@ -156,6 +200,7 @@
     ※リンク先は外部サイトです。活動内容や募集条件は、リンク先で確認してください。
   </p>
 
+  <!-- やり直しボタン・印刷ボタン -->
   <div class="result-actions">
     <button class="btn btn-primary" id="restart-btn">もう一度診断する ↻</button>
     <button class="btn btn-ghost" id="print-btn">結果を印刷する</button>
@@ -164,6 +209,7 @@
 
 </main>
 
+<!-- 動き・計算プログラム（app.js）の読み込み -->
 <script src="app.js" defer></script>
 </body>
 </html>
