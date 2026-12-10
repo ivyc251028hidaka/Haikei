@@ -58,7 +58,7 @@ button:disabled {
 /* =========================================================
    【2. 背景同化イラストレイヤー（質問画面用）】
    ---------------------------------------------------------
-   ・イラストの上下位置を変えたい → background-position の「36%」を変える
+   ・イラストの上下位置を変えたい → background-position の「34%」を変える
      （数値を小さくするとイラストが上に、大きくすると下に移動する）
    ・イラスト全体を見せたい       → background-size を cover から contain に変える
    ========================================================= */
@@ -67,7 +67,7 @@ button:disabled {
   inset: 0;
   z-index: 0;
   background-color: #fffdf8;
-  background-position: center 36%;
+  background-position: center 34%;
   background-repeat: no-repeat;
   background-size: cover;
   transition: background-image 0.35s ease;
@@ -83,9 +83,9 @@ button:disabled {
     180deg,
     rgba(217, 243, 255, 0.88) 0%,
     rgba(255, 253, 248, 0.35) 18%,
-    rgba(255, 255, 255, 0.04) 42%,
-    rgba(255, 253, 248, 0.55) 66%,
-    rgba(255, 253, 248, 0.90) 100%
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(255, 253, 248, 0.58) 64%,
+    rgba(255, 253, 248, 0.92) 100%
   );
 }
 
@@ -309,9 +309,9 @@ h2 {
   gap: 12px;
   padding: 10px 14px;
   border-radius: 22px;
-  /* 透明度を変えたい場合は 0.74 を調整（0に近いほど透明） */
-  background: rgba(255, 255, 255, 0.74);
-  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  /* 透明度を変えたい場合は 0.78 を調整（0に近いほど透明） */
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 4px 16px rgba(85, 145, 185, 0.08);
@@ -340,34 +340,34 @@ h2 {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-/* 質問文と選択肢の間にある透明スペース（PCでは最低140px空けてイラストを見せる） */
+/* 質問文と選択肢の間にある透明スペース */
 .bg-spacer {
   flex: 1;
-  min-height: 140px;
+  min-height: 125px;
 }
 
 /* ★【PC用】4つの選択ボタンの並び・ボタン同士の隙間 */
 .choices {
   display: grid;
-  gap: 9px; /* ← ボタンとボタンの縦の隙間（大きくすると間隔が広がる） */
+  gap: 11px; /* ← ボタンとボタンの縦の隙間（大きくすると間隔が広がる） */
 }
 
-/* ★【PC用】選択ボタン1つ分の大きさ・形 */
+/* ★【PC用】選択ボタン1つ分の大きさ・形（大きく調整済み） */
 .choice {
   width: 100%;          /* ← ボタンの横幅（例: 90% にすると少し細くなる） */
   margin: 0 auto;       /* ← 横幅を狭めたときに中央寄せにする設定 */
-  min-height: 54px;     /* ← ボタンの最小の高さ（大きくすると縦に太いボタンになる） */
-  padding: 9px 13px;    /* ← ボタン内側の余白（上下 9px、左右 13px） */
-  /* 左の番号丸(34px) ・ 真ん中の文字(1fr) ・ 右のハート丸(38px) の横幅配分 */
+  min-height: 62px;     /* ← ボタンの最小の高さ（大きくすると縦に太いボタンになる） */
+  padding: 11px 15px;   /* ← ボタン内側の余白（上下 11px、左右 15px） */
+  /* 左の番号丸(38px) ・ 真ん中の文字(1fr) ・ 右のハート丸(42px) の横幅配分 */
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) 38px;
+  grid-template-columns: 38px minmax(0, 1fr) 42px;
   align-items: center;
-  gap: 11px;            /* ← 番号・文字・ハートの間の隙間 */
+  gap: 13px;            /* ← 番号・文字・ハートの間の隙間 */
   text-align: left;
   color: #2c3b52;
-  /* 選択肢の透け具合（0.74 を下げるとより透明になる） */
-  background: rgba(255, 255, 255, 0.74);
-  border: 2px solid rgba(255, 255, 255, 0.88);
+  /* 選択肢の透け具合（0.78 を下げるとより透明になる） */
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.9);
   border-radius: 999px;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -377,25 +377,25 @@ h2 {
 
 .choice:hover {
   border-color: #efb2c8;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   transform: translateY(-1px);
 }
 
 /* タップして選択された時のピンク色スタイル */
 .choice.selected {
   border-color: #f6a5c7;
-  background: rgba(255, 236, 244, 0.88);
+  background: rgba(255, 236, 244, 0.9);
 }
 
-/* ★【PC用】選択ボタン左側の「1〜4」丸バッジの大きさ */
+/* ★【PC用】選択ボタン左側の「1〜4」丸バッジの大きさ（大きく調整済み） */
 .choice-num {
-  width: 32px;          /* ← 丸の横幅 */
-  height: 32px;         /* ← 丸の高さ */
+  width: 36px;          /* ← 丸の横幅 */
+  height: 36px;         /* ← 丸の高さ */
   border-radius: 50%;
   background: #7bc4ee;
   color: #fff;
   font-weight: 800;
-  font-size: .95rem;    /* ← 「1〜4」の数字の大きさ */
+  font-size: 1.05rem;   /* ← 「1〜4」の数字の大きさ */
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -406,19 +406,19 @@ h2 {
   background: #f582b1;
 }
 
-/* ★【PC用】選択肢の文章（文字の大きさ・行間・太さ） */
+/* ★【PC用】選択肢の文章（文字の大きさ・行間・太さ）（大きく調整済み） */
 .choice-text {
-  font-size: .96rem;    /* ← ★選択肢の文字の大きさ（例: 1.05rem で大きく、0.88rem で小さく） */
+  font-size: 1.06rem;   /* ← ★選択肢の文字の大きさ（約17px） */
   font-weight: 800;     /* ← 文字の太さ（700=標準の太字、800=極太、500=普通） */
-  line-height: 1.35;    /* ← 2行になったときの行間（1.2〜1.5くらいが目安） */
+  line-height: 1.38;    /* ← 2行になったときの行間 */
   overflow-wrap: anywhere;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-/* ★【PC用】選択ボタン右側のハート丸枠の大きさ */
+/* ★【PC用】選択ボタン右側のハート丸枠の大きさ（大きく調整済み） */
 .heart {
-  width: 36px;          /* ← ハート丸枠の横幅 */
-  height: 36px;         /* ← ハート丸枠の高さ */
+  width: 40px;          /* ← ハート丸枠の横幅 */
+  height: 40px;         /* ← ハート丸枠の高さ */
   border-radius: 50%;
   border: 1.5px solid rgba(210, 224, 236, 0.9);
   background: rgba(255, 255, 255, 0.9);
@@ -428,8 +428,8 @@ h2 {
 }
 
 .heart svg {
-  width: 22px;          /* ← 中のハートマーク自体の横幅 */
-  height: 22px;         /* ← 中のハートマーク自体の高さ */
+  width: 24px;          /* ← 中のハートマーク自体の横幅 */
+  height: 24px;         /* ← 中のハートマーク自体の高さ */
 }
 
 .heart path {
@@ -674,7 +674,7 @@ textarea {
     flex-direction: column;
     width: calc(100% - 14px);
     padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
   }
 
   /* スマホ時はヘッダーを薄くして、画面全体を上へ引き上げる */
@@ -737,7 +737,7 @@ textarea {
     min-height: 0;
     display: flex;
     flex-direction: column;
-    padding: 2px 4px 4px;
+    padding: 2px 4px 2px;
     margin-bottom: 0;
   }
 
@@ -758,56 +758,56 @@ textarea {
 
   /* ★【スマホ用】質問文の文字の大きさ */
   .question-heading h2 {
-    font-size: 1.00rem;   /* ← 質問文を大きくしたいときはここを増やす（例: 0.92rem） 国情の生徒に見せるよう*/
+    font-size: 1.00rem;   /* ← 質問文を大きくしたいときはここを増やす（国情の生徒に見せるよう） */
     line-height: 1.28;
   }
 
-  /* 中央の余白（画面が狭いときは最小8pxまで自動で縮んで選択肢を守る） */
+  /* 中央の余白（選択肢が大きくなった分、最小4pxまで柔軟に縮んで見切れを防ぐ） */
   .bg-spacer {
     flex: 1;
-    min-height: 8px;
+    min-height: 4px;
   }
 
   /* ★【スマホ用】選択肢4つの並び・ボタン同士の隙間 */
   .choices {
-    gap: 5px;             /* ← ボタン同士の縦の隙間（大きくしすぎると下が見切れるので注意） */
+    gap: 6px;             /* ← ボタン同士の縦の隙間（大きくしすぎると下が見切れるので注意） */
     flex-shrink: 0;
     margin-top: auto;
   }
 
-  /* ★【スマホ用】選択ボタン1つ分の大きさ */
+  /* ★【スマホ用】選択ボタン1つ分の大きさ（大きく調整済み） */
   .choice {
     width: 100%;          /* ← ボタンの横幅 */
-    min-height: 38px;     /* ← ★ボタンの最小の高さ（大きくすると縦に太いボタンになる） */
-    padding: 4px 8px;     /* ← ボタン内側の余白（上下 4px、左右 8px） */
+    min-height: 46px;     /* ← ★ボタンの最小の高さ（38px → 46px に拡大） */
+    padding: 6px 10px;    /* ← ボタン内側の余白（上下 6px、左右 10px） */
     border-width: 1.5px;
-    /* 左の番号丸(24px) ・ 真ん中の文字(1fr) ・ 右のハート丸(26px) の横幅配分 */
-    grid-template-columns: 24px minmax(0, 1fr) 26px;
-    gap: 7px;             /* ← 番号・文字・ハートの間の隙間 */
+    /* 左の番号丸(28px) ・ 真ん中の文字(1fr) ・ 右のハート丸(30px) の横幅配分 */
+    grid-template-columns: 28px minmax(0, 1fr) 30px;
+    gap: 8px;             /* ← 番号・文字・ハートの間の隙間 */
   }
 
-  /* ★【スマホ用】選択ボタン左側の「1〜4」丸バッジの大きさ */
+  /* ★【スマホ用】選択ボタン左側の「1〜4」丸バッジの大きさ（大きく調整済み） */
   .choice-num {
-    width: 22px;          /* ← 丸の横幅 */
-    height: 22px;         /* ← 丸の高さ */
-    font-size: 0.78rem;   /* ← 数字の大きさ */
+    width: 26px;          /* ← 丸の横幅 */
+    height: 26px;         /* ← 丸の高さ */
+    font-size: 0.86rem;   /* ← 数字の大きさ */
   }
 
   /* ★【スマホ用】選択肢の文章（文字の大きさ・行間） */
   .choice-text {
-    font-size: 0.9rem;    /* ← ★スマホの選択肢の文字の大きさ（例: 0.86rem で大きく、0.75rem で小さく） */
-    line-height: 1.2;     /* ← 2行になったときの行間 */
+    font-size: 0.9rem;    /* ← ★スマホの選択肢の文字の大きさ（0.9rem＝約14.4px） */
+    line-height: 1.24;    /* ← 2行になったときの行間 */
   }
 
-  /* ★【スマホ用】選択ボタン右側のハート丸枠の大きさ */
+  /* ★【スマホ用】選択ボタン右側のハート丸枠の大きさ（大きく調整済み） */
   .heart {
-    width: 25px;          /* ← ハート丸枠の横幅 */
-    height: 25px;         /* ← ハート丸枠の高さ */
+    width: 28px;          /* ← ハート丸枠の横幅 */
+    height: 28px;         /* ← ハート丸枠の高さ */
   }
 
   .heart svg {
-    width: 15px;          /* ← 中のハートマークの横幅 */
-    height: 15px;         /* ← 中のハートマークの高さ */
+    width: 17px;          /* ← 中のハートマークの横幅 */
+    height: 17px;         /* ← 中のハートマークの高さ */
   }
 
   /* スマホ時のスタート画面・Q13 */
