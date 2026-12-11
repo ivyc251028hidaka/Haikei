@@ -302,7 +302,7 @@ let showChoicesTimer = null;                   // ★選択肢を遅れて表示
 
 // ★選択肢が表示されるまでの待ち時間（ミリ秒）
 // 1000 = 1秒、1500 = 1.5秒、2000 = 2秒
-const CHOICES_DELAY_MS = 15000;
+const CHOICES_DELAY_MS = 2000;
 
 // document.getElementById("...") を短く書くための便利関数
 const $ = id => document.getElementById(id);
