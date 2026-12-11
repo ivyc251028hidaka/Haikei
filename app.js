@@ -302,7 +302,7 @@ let showChoicesTimer = null;                   // ★選択肢を遅れて表示
 
 // ★選択肢が表示されるまでの待ち時間（ミリ秒）
 // 1000 = 1秒、1500 = 1.5秒、2000 = 2秒
-const CHOICES_DELAY_MS = 500;
+const CHOICES_DELAY_MS = 1500;
 
 // document.getElementById("...") を短く書くための便利関数
 const $ = id => document.getElementById(id);
@@ -341,23 +341,42 @@ function renderProgressDots() {
 }
 
 // =========================================================
-// 【5. 背景イラストの切り替え処理】
+// 【5. 背景イラストの切り替え処理（早押し対策＆先読み対応）】
 // =========================================================
+let bgRequestId = 0; // 画像切り替えの最新番号（古い読み込みが後から上書きするのを防ぐ）
+
 function updateBackgroundIllustration(imagePath) {
   const bg = $("quiz-bg");
+  const currentRequestId = ++bgRequestId; // 今回のリクエスト番号を発行
+
+  // 前の質問の画像が残らないよう、切り替わった瞬間に一度リセットする
+  bg.style.backgroundImage = "none";
+
   const testImg = new Image();
 
   // 画像が正しく読み込めたら背景にセットする
   testImg.onload = () => {
+    // すでに次の問題へ進んでいた場合は、古い画像で上書きしない
+    if (currentRequestId !== bgRequestId) return;
     bg.style.backgroundImage = `url("${imagePath}")`;
   };
 
   // 万が一画像ファイルが見つからない時はパステルグラデーションにする
   testImg.onerror = () => {
+    if (currentRequestId !== bgRequestId) return;
     bg.style.backgroundImage = "linear-gradient(160deg, #dff4ff 0%, #fff4f8 50%, #f1f8e9 100%)";
   };
 
   testImg.src = imagePath;
+}
+
+// ページを開いた裏側でQ1〜Q12の画像をあらかじめ先読みしておく関数
+function preloadIllustrations() {
+  questions.forEach(q => {
+    if (!q.illustration) return;
+    const img = new Image();
+    img.src = q.illustration;
+  });
 }
 
 // =========================================================
@@ -730,5 +749,6 @@ window.addEventListener("resize", () => {
   }
 });
 
-// ページを開いた直後はスタート画面を表示する
+// ページを開いた直後はスタート画面を表示し、裏側で質問画像を先読みする
+preloadIllustrations();
 showScreen("start-screen");
