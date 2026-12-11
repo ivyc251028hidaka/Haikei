@@ -298,6 +298,11 @@ let currentIndex = 0;                          // 今何問目を表示してい
 const answers = Array(questions.length).fill(null); // 各質問で選んだ選択肢の番号（0〜3）を保存
 let selectedInterest = null;                   // Q13で選んだタイプ（"A"〜"H"）
 let autoNextTimer = null;                      // 選択後に自動で次の問題へ進むタイマー
+let showChoicesTimer = null;                   // ★選択肢を遅れて表示させるタイマー
+
+// ★選択肢が表示されるまでの待ち時間（ミリ秒）
+// 1000 = 1秒、1500 = 1.5秒、2000 = 2秒
+const CHOICES_DELAY_MS = 1500;
 
 // document.getElementById("...") を短く書くための便利関数
 const $ = id => document.getElementById(id);
@@ -363,6 +368,10 @@ function renderQuestion() {
     clearTimeout(autoNextTimer);
     autoNextTimer = null;
   }
+  if (showChoicesTimer) {
+    clearTimeout(showChoicesTimer);
+    showChoicesTimer = null;
+  }
 
   const q = questions[currentIndex];
 
@@ -375,8 +384,10 @@ function renderQuestion() {
   // 背景イラストを更新
   updateBackgroundIllustration(q.illustration);
 
-  // 4つの選択肢ボタンを生成
-  $("choices").innerHTML = "";
+  // 4つの選択肢ボタンを生成（最初は隠した状態にしておく）
+  const choicesWrap = $("choices");
+  choicesWrap.innerHTML = "";
+  choicesWrap.classList.add("choices-hidden");
 
   q.choices.forEach((choice, index) => {
     const b = document.createElement("button");
@@ -423,8 +434,13 @@ function renderQuestion() {
       }, 360);
     });
 
-    $("choices").appendChild(b);
+    choicesWrap.appendChild(b);
   });
+
+  // ★指定した秒数（1.5秒）後に選択肢をふわっと表示する
+  showChoicesTimer = setTimeout(() => {
+    choicesWrap.classList.remove("choices-hidden");
+  }, CHOICES_DELAY_MS);
 }
 
 // =========================================================
@@ -661,6 +677,10 @@ $("header-back-btn").addEventListener("click", () => {
   if (autoNextTimer) {
     clearTimeout(autoNextTimer);
     autoNextTimer = null;
+  }
+  if (showChoicesTimer) {
+    clearTimeout(showChoicesTimer);
+    showChoicesTimer = null;
   }
 
   if (!$("quiz-screen").classList.contains("hidden")) {
