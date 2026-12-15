@@ -145,13 +145,14 @@ const questions = [
 // =========================================================
 // 【2. 診断タイプ（A〜Hの8種類）の定義】
 // ---------------------------------------------------------
-// 結果画面に表示される称号・説明・特徴・おすすめ活動の内容。
+// 結果画面に表示される称号・説明・特徴・おすすめ活動・画像の内容。
 // =========================================================
 const types = {
   A: {
     name: "活気あふれる街頭・イベントタイプ",
     title: "にぎわい探検家",
     emoji: "🎪",
+    image: "images/A.png",
     description: "人に声をかけたり、みんなを巻き込んだりする行動力が強み。人が集まる場所で、周りと協力しながら活動するのが得意そう。",
     features: ["自分から声をかけられる", "人と協力して動くのが好き", "にぎやかな場所が好き"],
     volunteer: "募金活動、地域のお祭り、スポーツイベントの運営"
@@ -160,6 +161,7 @@ const types = {
     name: "笑顔を届ける子ども・交流タイプ",
     title: "えがおの応援団",
     emoji: "😊",
+    image: "images/B.png",
     description: "相手が楽しく過ごせることや、笑顔になることを大切にするタイプ。人と関わりながら、場を明るくする活動が向いていそう。",
     features: ["人を笑顔にするのが好き", "明るく声をかけられる", "誰かと一緒に活動するのが好き"],
     volunteer: "子どもの遊び相手、交流会、地域のイベント補助"
@@ -168,6 +170,7 @@ const types = {
     name: "じっくり支える学習支援タイプ",
     title: "まなびのサポーター",
     emoji: "📚",
+    image: "images/C.png",
     description: "物事を整理し、相手が理解できるように順序立てて支えるのが得意なタイプ。相手のペースに合わせることが活かせそう。",
     features: ["順番に整理して考えられる", "分かるまで丁寧に説明できる", "コツコツ支えるのが好き"],
     volunteer: "学習支援、子どもの勉強サポート、教材づくり"
@@ -176,6 +179,7 @@ const types = {
     name: "コツコツ形にする事務・クリエイティブタイプ",
     title: "アイデアのつくり手",
     emoji: "💻",
+    image: "images/D.png",
     description: "情報や作業を整理し、必要なものを形にして支えるタイプ。裏方として準備や制作を進める活動で力を発揮できそう。",
     features: ["情報を整理するのが得意", "細かい作業に集中できる", "パソコンや制作に関心がある"],
     volunteer: "チラシ・資料づくり、広報、事務作業、動画制作"
@@ -184,6 +188,7 @@ const types = {
     name: "地球にやさしい環境・美化タイプ",
     title: "みどりの守り手",
     emoji: "🌱",
+    image: "images/E.png",
     description: "身近なことを丁寧に続け、環境や暮らしをよくすることに力を発揮しそう。自分のペースで取り組める活動も合いそう。",
     features: ["自然や環境に関心がある", "自分のペースで作業できる", "体を動かすことが好き"],
     volunteer: "公園や街の清掃、花壇の手入れ、自然保護活動"
@@ -192,6 +197,7 @@ const types = {
     name: "文化を伝える地域・国際交流タイプ",
     title: "まちの文化ナビゲーター",
     emoji: "🌏",
+    image: "images/F.png",
     description: "人や地域のことを知り、相手に分かりやすく伝えることが活かせそう。地域の魅力を紹介したり、異なる文化をつなぐ活動に向いていそう。",
     features: ["地域の魅力を伝えたい", "異なる文化に関心がある", "人の話を聞き、伝えるのが好き"],
     volunteer: "地域案内、文化交流、国際交流イベントの補助"
@@ -200,6 +206,7 @@ const types = {
     name: "災害・復興支援タイプ",
     title: "そなえのサポーター",
     emoji: "🧰",
+    image: "images/G.png",
     description: "状況を見て必要なことを考え、落ち着いて支えることが強みになりそう。安全や準備を意識して、チームで動く活動が向いていそう。",
     features: ["状況を見て行動できる", "準備や確認を大切にする", "困っている人を支えたい"],
     volunteer: "防災イベント、支援物資の整理、復興支援活動"
@@ -208,6 +215,7 @@ const types = {
     name: "医療・福祉タイプ",
     title: "こころのよりそい手",
     emoji: "🫶",
+    image: "images/H.png",
     description: "相手の気持ちや状態を考え、安心できるように支えるタイプ。相手の話を聞きながら、無理のない形で手助けすることが活かせそう。",
     features: ["相手の気持ちを考えられる", "話を落ち着いて聞ける", "人を支えることに関心がある"],
     volunteer: "福祉施設の交流補助、高齢者との交流、支援団体の活動補助"
@@ -370,12 +378,17 @@ function updateBackgroundIllustration(imagePath) {
   testImg.src = imagePath;
 }
 
-// ページを開いた裏側でQ1〜Q12の画像をあらかじめ先読みしておく関数
+// ページを開いた裏側でQ1〜Q12と結果画面の画像をあらかじめ先読みしておく関数
 function preloadIllustrations() {
   questions.forEach(q => {
     if (!q.illustration) return;
     const img = new Image();
     img.src = q.illustration;
+  });
+  Object.values(types).forEach(t => {
+    if (!t.image) return;
+    const img = new Image();
+    img.src = t.image;
   });
 }
 
@@ -608,11 +621,28 @@ function renderResult() {
   const winner = getWinningType(scores);
   const type = types[winner];
 
-  // 1位タイプのタイトル・名前・説明・絵文字をセット
+  // 1位タイプのタイトル・名前・説明・イラスト（または絵文字）をセット
   $("result-title").textContent = type.title;
   $("result-type-name").textContent = type.name;
   $("result-description").textContent = type.description;
-  $("result-character").textContent = type.emoji;
+
+  const charImg = $("result-character-img");
+  const charEmoji = $("result-character-emoji");
+  charEmoji.textContent = type.emoji;
+  charEmoji.classList.remove("hidden");
+  charImg.classList.add("hidden");
+
+  if (type.image) {
+    charImg.onload = () => {
+      charImg.classList.remove("hidden");
+      charEmoji.classList.add("hidden");
+    };
+    charImg.onerror = () => {
+      charImg.classList.add("hidden");
+      charEmoji.classList.remove("hidden");
+    };
+    charImg.src = type.image;
+  }
 
   // 特徴タグ（3つ）を生成
   $("feature-list").innerHTML = "";

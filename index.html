@@ -9,7 +9,7 @@
 <!-- ブラウザのタブに表示されるタイトル -->
 <title>ボランティア診断</title>
 <!-- デザインファイル（style.css）の読み込み -->
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -56,7 +56,7 @@
         <small>あなたらしい助け方を見つけよう</small>
       </div>
       <!-- スタート画面の画像。別の画像にしたい場合は src="..." のファイル名を変える -->
-      <img src="images/画像1.png"
+      <img src="images/Home.png"
            alt="ボランティア診断のメインイラスト"
            onerror="this.style.display='none'">
     </div>
@@ -147,7 +147,10 @@
       <h2 class="result-title" id="result-title"></h2>
       <p class="result-sub" id="result-type-name"></p>
       <p id="result-description"></p>
-      <div class="result-character" id="result-character"></div>
+      <div class="result-character" id="result-character">
+        <img id="result-character-img" src="" alt="タイプイラスト" class="hidden">
+        <span id="result-character-emoji"></span>
+      </div>
     </div>
 
     <!-- 右側（スマホでは下側）：8角形のレーダーチャート -->
@@ -210,6 +213,6 @@
 </main>
 
 <!-- 動き・計算プログラム（app.js）の読み込み -->
-<script src="app.js" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>
