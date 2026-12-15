@@ -1,11 +1,5 @@
 // =========================================================
 // 【1. 質問データ（Q1〜Q12）】
-// ---------------------------------------------------------
-// ・質問文を変えたい   → text: "..." を書き換える
-// ・画像を変えたい     → illustration: "images/〇〇.png" を書き換える
-// ・選択肢を変えたい   → choices の中の text を書き換える
-// ・配点・タイプ変更   → type: "A"〜"H"、score: 数字 を書き換える
-// ・質問を増やす/減らす→ この配列に { ... } を追加・削除すれば自動で1/13などに変わる
 // =========================================================
 const questions = [
   {
@@ -142,17 +136,22 @@ const questions = [
   }
 ];
 
+// ホーム画面（表紙）の背景画像パス
+const HOME_ILLUSTRATION = "images/home.png";
+
 // =========================================================
 // 【2. 診断タイプ（A〜Hの8種類）の定義】
 // ---------------------------------------------------------
-// 結果画面に表示される称号・説明・特徴・おすすめ活動・画像の内容。
+// ・color: タイプごとのテーマカラー（文字色や枠線の色に反映される）
+// ・image: 結果画面の右側に表示されるキャラクター画像
 // =========================================================
 const types = {
   A: {
     name: "活気あふれる街頭・イベントタイプ",
     title: "にぎわい探検家",
     emoji: "🎪",
-    image: "images/A.png",
+    color: "#e8682c", // 元気なオレンジ
+    image: "images/typeA.png",
     description: "人に声をかけたり、みんなを巻き込んだりする行動力が強み。人が集まる場所で、周りと協力しながら活動するのが得意そう。",
     features: ["自分から声をかけられる", "人と協力して動くのが好き", "にぎやかな場所が好き"],
     volunteer: "募金活動、地域のお祭り、スポーツイベントの運営"
@@ -161,7 +160,8 @@ const types = {
     name: "笑顔を届ける子ども・交流タイプ",
     title: "えがおの応援団",
     emoji: "😊",
-    image: "images/B.png",
+    color: "#e65c94", // 明るいピンク
+    image: "images/typeB.png",
     description: "相手が楽しく過ごせることや、笑顔になることを大切にするタイプ。人と関わりながら、場を明るくする活動が向いていそう。",
     features: ["人を笑顔にするのが好き", "明るく声をかけられる", "誰かと一緒に活動するのが好き"],
     volunteer: "子どもの遊び相手、交流会、地域のイベント補助"
@@ -170,7 +170,8 @@ const types = {
     name: "じっくり支える学習支援タイプ",
     title: "まなびのサポーター",
     emoji: "📚",
-    image: "images/C.png",
+    color: "#3888d8", // 知的なブルー
+    image: "images/typeC.png",
     description: "物事を整理し、相手が理解できるように順序立てて支えるのが得意なタイプ。相手のペースに合わせることが活かせそう。",
     features: ["順番に整理して考えられる", "分かるまで丁寧に説明できる", "コツコツ支えるのが好き"],
     volunteer: "学習支援、子どもの勉強サポート、教材づくり"
@@ -179,7 +180,8 @@ const types = {
     name: "コツコツ形にする事務・クリエイティブタイプ",
     title: "アイデアのつくり手",
     emoji: "💻",
-    image: "images/D.png",
+    color: "#7e63d6", // クリエイティブなパープル
+    image: "images/typeD.png",
     description: "情報や作業を整理し、必要なものを形にして支えるタイプ。裏方として準備や制作を進める活動で力を発揮できそう。",
     features: ["情報を整理するのが得意", "細かい作業に集中できる", "パソコンや制作に関心がある"],
     volunteer: "チラシ・資料づくり、広報、事務作業、動画制作"
@@ -188,7 +190,8 @@ const types = {
     name: "地球にやさしい環境・美化タイプ",
     title: "みどりの守り手",
     emoji: "🌱",
-    image: "images/E.png",
+    color: "#389e64", // ナチュラルなグリーン
+    image: "images/typeE.png",
     description: "身近なことを丁寧に続け、環境や暮らしをよくすることに力を発揮しそう。自分のペースで取り組める活動も合いそう。",
     features: ["自然や環境に関心がある", "自分のペースで作業できる", "体を動かすことが好き"],
     volunteer: "公園や街の清掃、花壇の手入れ、自然保護活動"
@@ -197,7 +200,8 @@ const types = {
     name: "文化を伝える地域・国際交流タイプ",
     title: "まちの文化ナビゲーター",
     emoji: "🌏",
-    image: "images/F.png",
+    color: "#2297a8", // 爽やかなターコイズ
+    image: "images/typeF.png",
     description: "人や地域のことを知り、相手に分かりやすく伝えることが活かせそう。地域の魅力を紹介したり、異なる文化をつなぐ活動に向いていそう。",
     features: ["地域の魅力を伝えたい", "異なる文化に関心がある", "人の話を聞き、伝えるのが好き"],
     volunteer: "地域案内、文化交流、国際交流イベントの補助"
@@ -206,7 +210,8 @@ const types = {
     name: "災害・復興支援タイプ",
     title: "そなえのサポーター",
     emoji: "🧰",
-    image: "images/G.png",
+    color: "#d48817", // 頼もしいアンバー（山吹色）
+    image: "images/typeG.png",
     description: "状況を見て必要なことを考え、落ち着いて支えることが強みになりそう。安全や準備を意識して、チームで動く活動が向いていそう。",
     features: ["状況を見て行動できる", "準備や確認を大切にする", "困っている人を支えたい"],
     volunteer: "防災イベント、支援物資の整理、復興支援活動"
@@ -215,14 +220,14 @@ const types = {
     name: "医療・福祉タイプ",
     title: "こころのよりそい手",
     emoji: "🫶",
-    image: "images/H.png",
+    color: "#d95b72", // やさしいローズコーラル
+    image: "images/typeH.png",
     description: "相手の気持ちや状態を考え、安心できるように支えるタイプ。相手の話を聞きながら、無理のない形で手助けすることが活かせそう。",
     features: ["相手の気持ちを考えられる", "話を落ち着いて聞ける", "人を支えることに関心がある"],
     volunteer: "福祉施設の交流補助、高齢者との交流、支援団体の活動補助"
   }
 };
 
-// レーダーチャートと横棒グラフに表示する短縮名（4文字以内が見やすい）
 const shortTypeNames = {
   A: "イベント",
   B: "子ども",
@@ -248,7 +253,6 @@ const interestOptions = [
   { type: "H", emoji: "🫶", text: "高齢者や支援が必要な人と関わる" }
 ];
 
-// 結果画面の下部に表示するタイプ別おすすめURL（増やしたい場合は配列に { title, desc, url } を追加）
 const typeLinks = {
   A: [{
     title: "イベント・地域活動のボランティア",
@@ -302,20 +306,16 @@ const typeLinks = {
 // =========================================================
 // 【4. 画面の状態管理＆画面切り替え処理】
 // =========================================================
-let currentIndex = 0;                          // 今何問目を表示しているか（0 = Q1、11 = Q12）
-const answers = Array(questions.length).fill(null); // 各質問で選んだ選択肢の番号（0〜3）を保存
-let selectedInterest = null;                   // Q13で選んだタイプ（"A"〜"H"）
-let autoNextTimer = null;                      // 選択後に自動で次の問題へ進むタイマー
-let showChoicesTimer = null;                   // ★選択肢を遅れて表示させるタイマー
+let currentIndex = 0;
+const answers = Array(questions.length).fill(null);
+let selectedInterest = null;
+let autoNextTimer = null;
+let showChoicesTimer = null;
 
-// ★選択肢が表示されるまでの待ち時間（ミリ秒）
-// 1000 = 1秒、1500 = 1.5秒、2000 = 2秒
 const CHOICES_DELAY_MS = 1500;
 
-// document.getElementById("...") を短く書くための便利関数
 const $ = id => document.getElementById(id);
 
-// 指定したIDの画面だけを表示し、他の画面を隠す関数
 function showScreen(id) {
   ["start-screen", "quiz-screen", "interest-screen", "result-screen"].forEach(x => {
     $(x).classList.toggle("hidden", x !== id);
@@ -323,12 +323,17 @@ function showScreen(id) {
 
   const isQuiz = id === "quiz-screen";
   const isStart = id === "start-screen";
+  const useBgIllustration = isStart || isQuiz;
 
-  // 質問画面のときだけ背景イラストレイヤー（quiz-bg）を有効にする
-  $("quiz-bg").classList.toggle("hidden", !isQuiz);
-  document.body.classList.toggle("quiz-bg-mode", isQuiz);
+  // スタート画面と質問画面の両方で背景イラストレイヤーを有効にする
+  $("quiz-bg").classList.toggle("hidden", !useBgIllustration);
+  document.body.classList.toggle("quiz-bg-mode", useBgIllustration);
 
-  // 質問画面ではサブタイトルを隠して進捗ドットバーを出し、スタート画面では「‹ もどる」を隠す
+  // スタート画面に戻った時は表紙の背景画像をセットする
+  if (isStart) {
+    updateBackgroundIllustration(HOME_ILLUSTRATION);
+  }
+
   $("brand-subtitle").classList.toggle("hidden", isQuiz);
   $("header-progress").classList.toggle("hidden", !isQuiz);
   $("header-back-btn").style.visibility = isStart ? "hidden" : "visible";
@@ -336,13 +341,11 @@ function showScreen(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// ヘッダーの進捗ドット（●─●─●）を問題数分だけ作る関数
 function renderProgressDots() {
   const wrap = $("progress-dots");
   wrap.innerHTML = "";
   for (let i = 0; i < questions.length; i++) {
     const dot = document.createElement("span");
-    // 現在の問題には active、回答済みの問題には done クラスを付ける
     dot.className = "dot" + (i === currentIndex ? " active" : i < currentIndex ? " done" : "");
     wrap.appendChild(dot);
   }
@@ -351,25 +354,21 @@ function renderProgressDots() {
 // =========================================================
 // 【5. 背景イラストの切り替え処理（早押し対策＆先読み対応）】
 // =========================================================
-let bgRequestId = 0; // 画像切り替えの最新番号（古い読み込みが後から上書きするのを防ぐ）
+let bgRequestId = 0;
 
 function updateBackgroundIllustration(imagePath) {
   const bg = $("quiz-bg");
-  const currentRequestId = ++bgRequestId; // 今回のリクエスト番号を発行
+  const currentRequestId = ++bgRequestId;
 
-  // 前の質問の画像が残らないよう、切り替わった瞬間に一度リセットする
   bg.style.backgroundImage = "none";
 
   const testImg = new Image();
 
-  // 画像が正しく読み込めたら背景にセットする
   testImg.onload = () => {
-    // すでに次の問題へ進んでいた場合は、古い画像で上書きしない
     if (currentRequestId !== bgRequestId) return;
     bg.style.backgroundImage = `url("${imagePath}")`;
   };
 
-  // 万が一画像ファイルが見つからない時はパステルグラデーションにする
   testImg.onerror = () => {
     if (currentRequestId !== bgRequestId) return;
     bg.style.backgroundImage = "linear-gradient(160deg, #dff4ff 0%, #fff4f8 50%, #f1f8e9 100%)";
@@ -378,8 +377,10 @@ function updateBackgroundIllustration(imagePath) {
   testImg.src = imagePath;
 }
 
-// ページを開いた裏側でQ1〜Q12と結果画面の画像をあらかじめ先読みしておく関数
 function preloadIllustrations() {
+  const homeImg = new Image();
+  homeImg.src = HOME_ILLUSTRATION;
+
   questions.forEach(q => {
     if (!q.illustration) return;
     const img = new Image();
@@ -407,16 +408,13 @@ function renderQuestion() {
 
   const q = questions[currentIndex];
 
-  // 「1/12」「Q1」と質問文を更新
   $("step-label").textContent = `${currentIndex + 1}/${questions.length}`;
   renderProgressDots();
   $("question-number").textContent = `Q${currentIndex + 1}`;
   $("question-text").textContent = q.text;
 
-  // 背景イラストを更新
   updateBackgroundIllustration(q.illustration);
 
-  // 4つの選択肢ボタンを生成（最初は隠した状態にしておく）
   const choicesWrap = $("choices");
   choicesWrap.innerHTML = "";
   choicesWrap.classList.add("choices-hidden");
@@ -429,7 +427,6 @@ function renderQuestion() {
     b.className = "choice" + (isSelected ? " selected" : "");
     b.setAttribute("aria-pressed", isSelected ? "true" : "false");
 
-    // ボタンの中のHTML（左の番号丸・真ん中の文字・右のハートアイコン）
     b.innerHTML = `
       <span class="choice-num">${index + 1}</span>
       <span class="choice-text"></span>
@@ -442,18 +439,14 @@ function renderQuestion() {
 
     b.querySelector(".choice-text").textContent = choice.text;
 
-    // 選択肢をタップした時の動き
     b.addEventListener("click", () => {
       answers[currentIndex] = index;
 
-      // 選んだ選択肢だけピンク色（selected）にする
       document.querySelectorAll("#choices .choice").forEach((el, idx) => {
         el.classList.toggle("selected", idx === index);
         el.setAttribute("aria-pressed", idx === index ? "true" : "false");
       });
 
-      // ピンク色の選択演出を見せたあと、0.36秒後に自動で次の質問へ進む
-      // ※待ち時間を変えたい場合は最後の「360」（ミリ秒）を変更する
       if (autoNextTimer) clearTimeout(autoNextTimer);
       autoNextTimer = setTimeout(() => {
         if (currentIndex < questions.length - 1) {
@@ -469,7 +462,6 @@ function renderQuestion() {
     choicesWrap.appendChild(b);
   });
 
-  // ★指定した秒数（1.5秒）後に選択肢をふわっと表示する
   showChoicesTimer = setTimeout(() => {
     choicesWrap.classList.remove("choices-hidden");
   }, CHOICES_DELAY_MS);
@@ -495,7 +487,6 @@ function renderInterests() {
 
     b.append(s, t);
 
-    // 同じボタンをもう一度押すと選択解除できる
     b.addEventListener("click", () => {
       selectedInterest = selectedInterest === o.type ? null : o.type;
       renderInterests();
@@ -514,7 +505,6 @@ function calculateScores() {
     E: 0, F: 0, G: 0, H: 0
   };
 
-  // Q1〜Q12の回答を順番にたどり、対応するタイプに score を足していく
   answers.forEach((answer, i) => {
     if (answer === null) return;
     const choice = questions[i].choices[answer];
@@ -524,7 +514,6 @@ function calculateScores() {
   return scores;
 }
 
-// 点数が一番高いタイプ（"A"〜"H"）を返す
 function getWinningType(scores) {
   return Object.keys(scores)
     .sort((a, b) => scores[b] - scores[a])[0];
@@ -539,7 +528,7 @@ function drawRadar(scores) {
 
   const w = 440;
   const h = 400;
-  const dpr = window.devicePixelRatio || 1; // スマホの高精細画面でもぼやけないようにする倍率
+  const dpr = window.devicePixelRatio || 1;
 
   c.width = w * dpr;
   c.height = h * dpr;
@@ -552,7 +541,6 @@ function drawRadar(scores) {
   const cy = h / 2 + 3;
   const radius = 116;
 
-  // 最大点数に合わせてチャートの目盛り上限を自動調整
   const max = Math.max(6, ...Object.values(scores));
   const scale = Math.ceil(max / 3) * 3;
 
@@ -561,7 +549,6 @@ function drawRadar(scores) {
     y: cy + Math.sin(-Math.PI / 2 + i * 2 * Math.PI / 8) * r
   });
 
-  // 背景のクモの巣（4重の八角形）を描画
   for (let ring = 1; ring <= 4; ring++) {
     ctx.beginPath();
     keys.forEach((_, i) => {
@@ -573,7 +560,6 @@ function drawRadar(scores) {
     ctx.stroke();
   }
 
-  // 中心からの軸線と、外側のラベル文字（イベント・子ども等）を描画
   keys.forEach((key, i) => {
     const p = point(i, radius);
     ctx.beginPath();
@@ -590,7 +576,6 @@ function drawRadar(scores) {
     ctx.fillText(shortTypeNames[key], lp.x, lp.y);
   });
 
-  // ユーザーの点数を結んだピンクの塗りつぶし領域を描画
   ctx.beginPath();
   keys.forEach((key, i) => {
     const p = point(i, radius * scores[key] / scale);
@@ -603,7 +588,6 @@ function drawRadar(scores) {
   ctx.fill();
   ctx.stroke();
 
-  // 各頂点の丸ポチを描画
   keys.forEach((key, i) => {
     const p = point(i, radius * scores[key] / scale);
     ctx.beginPath();
@@ -621,7 +605,9 @@ function renderResult() {
   const winner = getWinningType(scores);
   const type = types[winner];
 
-  // 1位タイプのタイトル・名前・説明・イラスト（または絵文字）をセット
+  // タイプごとのテーマカラーをCSS変数 --type-color にセット
+  document.documentElement.style.setProperty("--type-color", type.color || "#459bd0");
+
   $("result-title").textContent = type.title;
   $("result-type-name").textContent = type.name;
   $("result-description").textContent = type.description;
@@ -644,7 +630,6 @@ function renderResult() {
     charImg.src = type.image;
   }
 
-  // 特徴タグ（3つ）を生成
   $("feature-list").innerHTML = "";
   type.features.forEach(x => {
     const li = document.createElement("li");
@@ -652,7 +637,6 @@ function renderResult() {
     $("feature-list").appendChild(li);
   });
 
-  // 8タイプ分の横棒グラフを生成
   $("score-list").innerHTML = "";
   const max = Math.max(1, ...Object.values(scores));
   Object.entries(scores).forEach(([key, score]) => {
@@ -668,7 +652,6 @@ function renderResult() {
     $("score-list").appendChild(row);
   });
 
-  // Q13の回答と気質から見たおすすめを並べて表示
   const selected = interestOptions.find(x => x.type === selectedInterest);
   const note = $("interest-note").value.trim();
 
@@ -679,7 +662,6 @@ function renderResult() {
   $("recommended-result").textContent =
     `${type.emoji} ${type.name}：${type.volunteer}`;
 
-  // タイプ別おすすめリンクカードを生成
   $("type-links-intro").textContent =
     `「${type.name}」に関連する活動紹介ページだよ。${type.volunteer}などに興味があれば、リンク先で内容を確認してみてね。`;
 
@@ -713,15 +695,12 @@ function renderResult() {
 // =========================================================
 // 【11. 各種ボタンのクリック動作登録】
 // =========================================================
-
-// スタートボタン → Q1から診断開始
 $("start-btn").addEventListener("click", () => {
   currentIndex = 0;
   renderQuestion();
   showScreen("quiz-screen");
 });
 
-// 左上の「‹ もどる」ボタン → 1つ前の質問または前の画面に戻る
 $("header-back-btn").addEventListener("click", () => {
   if (autoNextTimer) {
     clearTimeout(autoNextTimer);
@@ -748,17 +727,14 @@ $("header-back-btn").addEventListener("click", () => {
   }
 });
 
-// Q13画面の下部「← もどる」ボタン → Q12に戻る
 $("interest-back-btn").addEventListener("click", () => {
   currentIndex = questions.length - 1;
   renderQuestion();
   showScreen("quiz-screen");
 });
 
-// 「診断結果を見る →」ボタン → 結果計算＆表示
 $("show-result-btn").addEventListener("click", renderResult);
 
-// 「もう一度診断する ↻」ボタン → 回答データをすべてリセットして最初に戻る
 $("restart-btn").addEventListener("click", () => {
   currentIndex = 0;
   answers.fill(null);
@@ -767,18 +743,15 @@ $("restart-btn").addEventListener("click", () => {
   showScreen("start-screen");
 });
 
-// 「結果を印刷する」ボタン
 $("print-btn").addEventListener("click", () => {
   window.print();
 });
 
-// 画面の向きやウィンドウサイズが変わった時にレーダーチャートを描き直す
 window.addEventListener("resize", () => {
   if (!$("result-screen").classList.contains("hidden")) {
     drawRadar(calculateScores());
   }
 });
 
-// ページを開いた直後はスタート画面を表示し、裏側で質問画像を先読みする
 preloadIllustrations();
 showScreen("start-screen");

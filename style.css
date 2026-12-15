@@ -1,29 +1,21 @@
 /* =========================================================
    【1. 全体カラーテーマ設定】
-   色味をまとめて変えたいときはここのカラーコードを書き換える
    ========================================================= */
 :root {
   --blue: #83c8ee;
-  /* メインの水色 */
   --pink: #f18eaf;
-  /* 選択時・チャートのピンク色 */
   --purple: #c9b5ed;
-  /* アクセントの薄紫色 */
   --ink: #38465e;
-  /* 基本の文字色（濃い紺グレー） */
   --muted: #6c7b93;
-  /* 補足説明の薄い文字色 */
   --line: #c5eaff;
-  /* 枠線の水色 */
   --paper: #fff;
-  /* カードの白 */
+  --type-color: #459bd0; /* 診断結果のタイプ別カラー（app.jsが自動で上書き） */
 }
 
 * {
   box-sizing: border-box;
 }
 
-/* ページ全体の背景・基本フォント設定 */
 body {
   margin: 0;
   min-height: 100vh;
@@ -49,7 +41,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* コンテンツの横幅制限（PC画面で横に広がりすぎないように最大760pxに制限） */
 .app {
   position: relative;
   z-index: 1;
@@ -58,17 +49,12 @@ button:disabled {
   padding-bottom: 40px;
 }
 
-/* 画面切り替え用の非表示クラス */
 .hidden {
   display: none !important;
 }
 
 /* =========================================================
-   【2. 背景同化イラストレイヤー（質問画面用）】
-   ---------------------------------------------------------
-   ・イラストの上下位置を変えたい → background-position の「32%」を変える
-     （数値を小さくするとイラストが上に、大きくすると下に移動する）
-   ・イラスト全体を見せたい       → background-size を cover から contain に変える
+   【2. 背景同化イラストレイヤー（スタート画面＆質問画面用）】
    ========================================================= */
 .quiz-bg {
   position: fixed;
@@ -82,17 +68,16 @@ button:disabled {
   pointer-events: none;
 }
 
-/* イラストの上下端を淡いグラデーションで溶かし、文字の読みやすさを確保する膜 */
 .quiz-bg::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg,
-      rgba(217, 243, 255, 0.88) 0%,
-      rgba(255, 253, 248, 0.35) 18%,
-      rgba(255, 255, 255, 0.04) 38%,
-      rgba(255, 253, 248, 0.62) 60%,
-      rgba(255, 253, 248, 0.94) 100%);
+      rgba(217, 243, 255, 0.85) 0%,
+      rgba(255, 253, 248, 0.28) 18%,
+      rgba(255, 255, 255, 0.02) 40%,
+      rgba(255, 253, 248, 0.52) 64%,
+      rgba(255, 253, 248, 0.90) 100%);
 }
 
 /* =========================================================
@@ -108,14 +93,13 @@ button:disabled {
   text-align: center;
 }
 
-/* 質問画面のときはヘッダーを半透明のすりガラス風にする */
+/* 背景透過画面（スタート画面＆質問画面）のときはヘッダーを半透明すりガラス風にする */
 .quiz-bg-mode .brand {
-  background: linear-gradient(180deg, rgba(216, 242, 255, 0.86), rgba(201, 236, 255, 0.72));
+  background: linear-gradient(180deg, rgba(216, 242, 255, 0.84), rgba(201, 236, 255, 0.68));
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
-/* 左上の「‹ もどる」丸ボタン */
 .brand-mark {
   position: absolute;
   left: 14px;
@@ -134,7 +118,6 @@ button:disabled {
   padding-bottom: 2px;
 }
 
-/* 右上の手ハート絵文字（変更したい場合は content: "🫶"; を書き換える） */
 .brand::after {
   content: "🫶";
   position: absolute;
@@ -156,7 +139,6 @@ button:disabled {
   font-size: .88rem;
 }
 
-/* 進捗ドットバー（●─●─● 1/12） */
 .header-progress {
   display: inline-flex;
   align-items: center;
@@ -212,22 +194,57 @@ button:disabled {
 }
 
 /* =========================================================
-   【4. 白いカードパネル共通（スタート画面・Q13・結果画面）】
+   【4. パネル共通＆スタート画面（背景透過スタイル）】
    ========================================================= */
 .panel {
   padding: clamp(16px, 3.8vw, 28px);
-  background: rgba(255, 255, 255, .86);
+  background: rgba(255, 255, 255, .88);
   border-radius: 24px;
   box-shadow: 0 8px 22px rgba(85, 157, 199, .1);
 }
 
-/* 質問画面だけは白い背景カードを透明にして、後ろのイラストを見せる */
+/* スタート画面・質問画面は白い大枠を透明にして背景イラストを見せる */
+.start-panel,
 .quiz-panel {
   background: transparent;
   box-shadow: none;
   padding-top: 4px;
   display: flex;
   flex-direction: column;
+  min-height: calc(100vh - 150px);
+}
+
+/* スタート画面の上下半透明ガラスカード */
+.start-hero-card,
+.start-bottom-card {
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(85, 145, 185, 0.1);
+}
+
+.start-hero-card h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.15rem, 3.6vw, 1.45rem);
+  color: #2c3b52;
+}
+
+.start-hero-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #38465e;
+}
+
+.start-bottom-card {
+  margin-top: auto;
+}
+
+.start-bottom-card .hint {
+  margin: 0;
+  color: #50617a;
 }
 
 h2 {
@@ -251,64 +268,7 @@ h2 {
 }
 
 /* =========================================================
-   【5. スタート画面の画像スペース】
-   ========================================================= */
-.image-frame {
-  width: min(100%, 420px);
-  margin: 12px auto 16px;
-  padding: 5px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #f2a5c2, #c9b5f4, #a9ddc4);
-}
-
-.image-area {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  min-height: 150px;
-  max-height: 300px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #fff8f7, #f3f1ff, #f0fbf4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.image-area img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  position: relative;
-  z-index: 1;
-}
-
-.image-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #8495a8;
-  text-align: center;
-  padding: 12px;
-}
-
-.image-placeholder .emoji {
-  font-size: 3.2rem;
-  line-height: 1.2;
-}
-
-.image-placeholder small {
-  margin-top: 6px;
-  font-size: .8rem;
-}
-
-/* =========================================================
-   【6. 質問画面（質問枠・4つの選択ボタン・文字の大きさ）★PC画面用（特大サイズ）】
-   ※スマホ画面（横幅600px以下）のサイズは下の【8. スマホ画面専用】で上書きされます
+   【5. 質問画面（質問枠・4つの選択ボタン・特大サイズ）】
    ========================================================= */
 .question-heading {
   display: flex;
@@ -316,7 +276,6 @@ h2 {
   gap: 12px;
   padding: 12px 16px;
   border-radius: 22px;
-  /* 透明度を変えたい場合は 0.80 を調整（0に近いほど透明） */
   background: rgba(255, 255, 255, 0.80);
   border: 1.5px solid rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
@@ -324,7 +283,6 @@ h2 {
   box-shadow: 0 4px 16px rgba(85, 145, 185, 0.08);
 }
 
-/* 「Q1」などの水色バッジの大きさ */
 .question-number {
   flex: 0 0 64px;
   width: 64px;
@@ -339,7 +297,6 @@ h2 {
   letter-spacing: .02em;
 }
 
-/* 質問文の文字の大きさ（PC用） */
 .question-heading h2 {
   margin: 0;
   font-size: 1.35rem;
@@ -348,34 +305,25 @@ h2 {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-/* 質問文と選択肢の間にある透明スペース */
 .bg-spacer {
   flex: 1;
-  min-height: 90px;
+  min-height: 110px;
 }
 
-/* ★【PC用】4つの選択ボタンの並び・ボタン同士の隙間 */
 .choices {
   display: grid;
   gap: 14px;
-  /* ← ボタンとボタンの縦の隙間（大きくすると間隔が広がる） */
 }
 
-/* ★【PC用】選択ボタン1つ分の大きさ・形（特大サイズ） */
 .choice {
   width: 100%;
-  /* ← ボタンの横幅 */
   margin: 0 auto;
   min-height: 78px;
-  /* ← ボタンの最小の高さ（特大78px） */
   padding: 14px 18px;
-  /* ← ボタン内側の余白（上下 14px、左右 18px） */
-  /* 左の番号丸(46px) ・ 真ん中の文字(1fr) ・ 右のハート丸(48px) の横幅配分 */
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr) 48px;
   align-items: center;
   gap: 15px;
-  /* ← 番号・文字・ハートの間の隙間 */
   text-align: left;
   color: #2c3b52;
   background: rgba(255, 255, 255, 0.80);
@@ -393,24 +341,19 @@ h2 {
   transform: translateY(-1px);
 }
 
-/* タップして選択された時のピンク色スタイル */
 .choice.selected {
   border-color: #f6a5c7;
   background: rgba(255, 236, 244, 0.92);
 }
 
-/* ★【PC用】選択ボタン左側の「1〜4」丸バッジの大きさ（特大サイズ） */
 .choice-num {
   width: 44px;
-  /* ← 丸の横幅 */
   height: 44px;
-  /* ← 丸の高さ */
   border-radius: 50%;
   background: #7bc4ee;
   color: #fff;
   font-weight: 800;
   font-size: 1.25rem;
-  /* ← 「1〜4」の数字の大きさ */
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -421,24 +364,17 @@ h2 {
   background: #f582b1;
 }
 
-/* ★【PC用】選択肢の文章（文字の大きさ・行間・太さ）（特大サイズ） */
 .choice-text {
   font-size: 1.28rem;
-  /* ← ★PCの選択肢の文字の大きさ（約20.5px） */
   font-weight: 800;
-  /* ← 文字の太さ */
   line-height: 1.4;
-  /* ← 2行になったときの行間 */
   overflow-wrap: anywhere;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-/* ★【PC用】選択ボタン右側のハート丸枠の大きさ（特大サイズ） */
 .heart {
   width: 46px;
-  /* ← ハート丸枠の横幅 */
   height: 46px;
-  /* ← ハート丸枠の高さ */
   border-radius: 50%;
   border: 2px solid rgba(210, 224, 236, 0.9);
   background: rgba(255, 255, 255, 0.92);
@@ -449,9 +385,7 @@ h2 {
 
 .heart svg {
   width: 28px;
-  /* ← 中のハートマーク自体の横幅 */
   height: 28px;
-  /* ← 中のハートマーク自体の高さ */
 }
 
 .heart path {
@@ -473,7 +407,7 @@ h2 {
 }
 
 /* =========================================================
-   【7. 共通ボタン・Q13・結果画面のレイアウト】
+   【6. 共通ボタン・Q13・結果画面のレイアウト】
    ========================================================= */
 .nav-row {
   display: flex;
@@ -483,7 +417,6 @@ h2 {
   margin-top: 20px;
 }
 
-/* 「診断をはじめる」「診断結果を見る」などのボタンの大きさ */
 .btn {
   border: 0;
   border-radius: 999px;
@@ -516,7 +449,6 @@ h2 {
   margin-bottom: 6px;
 }
 
-/* Q13の2列グリッド */
 .interest-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -551,32 +483,89 @@ textarea {
   resize: vertical;
 }
 
-/* 結果画面のスタイル */
-.result-title {
-  color: #459bd0;
-  font-size: clamp(1.55rem, 5vw, 2.1rem);
-  margin: 0;
-}
-
-.result-sub {
-  color: var(--muted);
-  margin: 2px 0 14px;
-}
-
+/* =========================================================
+   【7. 結果画面（左：大きなタイプタイトル＆文章 ／ 右：固定枠の映え画像）】
+   ========================================================= */
 .result-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(210px, .95fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.15fr) 250px;
+  gap: 22px;
   align-items: center;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #f5fbff 60%, #fff7fb 100%);
+  border: 2px solid color-mix(in srgb, var(--type-color) 28%, white);
+  box-shadow: 0 8px 24px rgba(70, 120, 160, 0.08);
+}
+
+/* タイトル（「にぎわい探検家」等）を大きくし、タイプ別の色を適用 */
+.result-title {
+  color: var(--type-color);
+  font-size: clamp(1.95rem, 6vw, 2.65rem);
+  font-weight: 900;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  letter-spacing: 0.02em;
+}
+
+/* サブタイトル（正式なカテゴリー名） */
+.result-sub {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--type-color) 14%, white);
+  color: var(--type-color);
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin: 0 0 12px;
+}
+
+.result-desc {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #38465e;
+}
+
+/* 右側の画像エリア：どんな画像サイズでも絶対にレイアウトが変わらない固定枠 */
+.result-character-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .result-character {
-  min-height: 170px;
-  border-radius: 22px;
-  background: linear-gradient(145deg, #e5f7ff, #fff1f7, #f7f8dc);
+  width: 240px;
+  height: 240px;
+  flex-shrink: 0;
+  border-radius: 28px;
+  padding: 14px;
+  position: relative;
   display: grid;
   place-items: center;
-  font-size: 5rem;
+  font-size: 5.5rem;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.2) 55%, transparent 75%),
+    linear-gradient(145deg, color-mix(in srgb, var(--type-color) 22%, white), #fff5f9 55%, #f4fbff 100%);
+  border: 3px solid color-mix(in srgb, var(--type-color) 35%, white);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--type-color) 22%, transparent);
+  overflow: hidden;
+}
+
+/* 画像がどんな縦横比・ピクセル数であっても、240×240の枠内に綺麗に収める */
+.result-character img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(40, 60, 90, 0.14));
+}
+
+.radar-box {
+  padding: 16px;
+  border-radius: 20px;
+  background: #f9fcff;
+  border: 1px solid #e3f2fc;
 }
 
 .section-title {
@@ -593,9 +582,11 @@ textarea {
 }
 
 .feature-list li {
-  padding: 6px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: #eff8ff;
+  background: color-mix(in srgb, var(--type-color) 12%, white);
+  color: #2c3b52;
+  font-weight: 700;
   font-size: .9rem;
 }
 
@@ -675,13 +666,10 @@ textarea {
 }
 
 /* =========================================================
-   【8. スマホ画面専用（横幅600px以下）の特大ボタン調整】
-   ★スマホで見るときの「選択ボタン」「選択肢の文字」はここを書き換えます！
-   ※結果画面だけは縦長なので通常通りスクロールできるようにしている
+   【8. スマホ画面専用（横幅600px以下）】
    ========================================================= */
 @media (max-width: 600px) {
 
-  /* 100svh = Safari等の下部ツールバーが出ている状態の実際の画面高さにぴったり合わせる */
   body:has(#start-screen:not(.hidden)),
   body:has(#quiz-screen:not(.hidden)),
   body:has(#interest-screen:not(.hidden)) {
@@ -700,7 +688,6 @@ textarea {
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
   }
 
-  /* スマホ時はヘッダーを薄くして、画面全体を上へ引き上げる */
   .brand {
     min-height: auto;
     padding: 4px 40px 5px;
@@ -758,13 +745,35 @@ textarea {
   #interest-screen {
     flex: 1;
     min-height: 0;
+    min-height: auto;
     display: flex;
     flex-direction: column;
-    padding: 2px 4px 2px;
+    padding: 4px 4px 2px;
     margin-bottom: 0;
   }
 
-  /* スマホ時の質問見出し */
+  /* スマホ時のスタート画面ガラスカード */
+  .start-hero-card,
+  .start-bottom-card {
+    padding: 10px 12px;
+    border-radius: 16px;
+  }
+
+  .start-hero-card h2 {
+    font-size: 1.02rem;
+    margin-bottom: 4px;
+  }
+
+  .start-hero-card p {
+    font-size: 0.80rem;
+    line-height: 1.45;
+  }
+
+  .start-bottom-card .hint {
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+
   .question-heading {
     gap: 8px;
     padding: 6px 9px;
@@ -779,105 +788,59 @@ textarea {
     font-size: 1rem;
   }
 
-  /* ★【スマホ用】質問文の文字の大きさ */
   .question-heading h2 {
     font-size: 1.00rem;
-    /* ← 国情の生徒に見せる用サイズを維持 */
     line-height: 1.28;
   }
 
-  /* 中央の余白（選択肢が大きくなった分、0pxまで縮めて4択すべてを1画面に収める） */
   .bg-spacer {
     flex: 1;
     min-height: 0px;
   }
 
-  /* ★【スマホ用】選択肢4つの並び・ボタン同士の隙間 */
   .choices {
     gap: 7px;
-    /* ← ボタン同士の縦の隙間 */
     flex-shrink: 0;
     margin-top: auto;
   }
 
-  /* ★【スマホ用】選択ボタン1つ分の大きさ（特大サイズ） */
   .choice {
     width: 100%;
-    /* ← ボタンの横幅 */
     min-height: 58px;
-    /* ← ★ボタンの最小の高さ（特大58px） */
     padding: 8px 12px;
-    /* ← ボタン内側の余白（上下 8px、左右 12px） */
     border-width: 2px;
-    /* 左の番号丸(34px) ・ 真ん中の文字(1fr) ・ 右のハート丸(36px) の横幅配分 */
     grid-template-columns: 34px minmax(0, 1fr) 36px;
     gap: 10px;
-    /* ← 番号・文字・ハートの間の隙間 */
   }
 
-  /* ★【スマホ用】選択ボタン左側の「1〜4」丸バッジの大きさ（特大サイズ） */
   .choice-num {
     width: 32px;
-    /* ← 丸の横幅 */
     height: 32px;
-    /* ← 丸の高さ */
     font-size: 1.02rem;
-    /* ← 数字の大きさ */
   }
 
-  /* ★【スマホ用】選択肢の文章（文字の大きさ・行間）（特大サイズ） */
   .choice-text {
     font-size: 1.08rem;
-    /* ← ★スマホの選択肢の文字の大きさ（約17.3px） */
     line-height: 1.25;
-    /* ← 2行になったときの行間 */
   }
 
-  /* ★【スマホ用】選択ボタン右側のハート丸枠の大きさ（特大サイズ） */
   .heart {
     width: 34px;
-    /* ← ハート丸枠の横幅 */
     height: 34px;
-    /* ← ハート丸枠の高さ */
   }
 
   .heart svg {
     width: 20px;
-    /* ← 中のハートマークの横幅 */
     height: 20px;
-    /* ← 中のハートマークの高さ */
   }
 
-  /* スマホ時のスタート画面・Q13 */
-  #start-screen,
   #interest-screen {
     padding: 8px 10px 6px;
   }
 
-  #start-screen h2,
   #interest-screen h2 {
     font-size: 0.92rem;
     margin: 0 0 4px;
-  }
-
-  .image-frame {
-    flex: 1;
-    min-height: 60px;
-    margin: 2px auto 6px;
-    display: flex;
-  }
-
-  .image-area {
-    min-height: 0;
-    max-height: none;
-    aspect-ratio: auto;
-    height: 100%;
-  }
-
-  #start-screen p {
-    font-size: 0.76rem;
-    line-height: 1.4;
-    margin: 2px 0;
   }
 
   .nav-row {
@@ -926,8 +889,36 @@ textarea {
     font-size: 0.8rem;
   }
 
-  /* スマホ時の結果画面は2列レイアウトを1列（縦並び）にする */
-  .result-top,
+  /* スマホ時の結果画面上部：左に文・右に画像を維持しつつサイズを最適化 */
+  .result-top {
+    grid-template-columns: minmax(0, 1fr) 136px;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .result-title {
+    font-size: 1.55rem;
+  }
+
+  .result-sub {
+    font-size: 0.78rem;
+    padding: 3px 9px;
+    margin-bottom: 8px;
+  }
+
+  .result-desc {
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .result-character {
+    width: 136px;
+    height: 136px;
+    border-radius: 20px;
+    padding: 8px;
+    font-size: 3.6rem;
+  }
+
   .compare {
     grid-template-columns: 1fr;
   }
@@ -941,7 +932,6 @@ textarea {
     background: white;
   }
 
-  /* 印刷時はヘッダー・背景イラスト・印刷ボタンを隠して結果だけを綺麗に印刷する */
   .brand,
   .result-actions,
   .quiz-bg {
@@ -963,25 +953,8 @@ textarea {
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
-/* 隠れている間（最初の1.5秒間）は透明にしてタップも防ぐ */
 .choices.choices-hidden {
   opacity: 0;
   transform: translateY(14px);
   pointer-events: none;
-}
-
-/* =========================================================
-   【11. 診断結果画面の画像スタイル】
-   ========================================================= */
-.result-character {
-  overflow: hidden;
-  padding: 10px;
-}
-
-.result-character img {
-  width: 100%;
-  height: 100%;
-  max-height: 220px;
-  object-fit: contain;
-  display: block;
 }
