@@ -484,7 +484,7 @@ textarea {
 }
 
 /* =========================================================
-   【7. 結果画面（左：大きなタイプタイトル＆文章 ／ 右：縦長固定枠の映え画像）】
+   【7. 結果画面（左：大きなタイプタイトル＆文章 ／ 右：枠なしの縦長画像）】
    ========================================================= */
 .result-top {
   display: grid;
@@ -494,8 +494,8 @@ textarea {
   padding: 18px 20px;
   border-radius: 24px;
   background: linear-gradient(135deg, #ffffff 0%, #f5fbff 60%, #fff7fb 100%);
-  border: 2px solid color-mix(in srgb, var(--type-color) 28%, white);
-  box-shadow: 0 8px 24px rgba(70, 120, 160, 0.08);
+  border: 1px solid #e6f2fa;
+  box-shadow: 0 8px 24px rgba(70, 120, 160, 0.06);
 }
 
 /* タイトル（「にぎわい探検家」等）を大きくし、タイプ別の色を適用 */
@@ -527,7 +527,7 @@ textarea {
   color: #38465e;
 }
 
-/* 右側の画像エリア：どんな画像サイズでも絶対にレイアウトが変わらない縦長固定枠 */
+/* 右側の画像エリア：枠線や背景色を消してキャラクターだけを綺麗に配置 */
 .result-character-wrap {
   width: 100%;
   display: flex;
@@ -536,19 +536,16 @@ textarea {
 
 .result-character {
   width: 240px;
-  height: 330px; /* ← 縦長サイズに拡張（さらに長くしたい場合は 360px などに調整） */
+  height: 330px;
   flex-shrink: 0;
-  border-radius: 28px;
-  padding: 14px;
+  padding: 4px;
   position: relative;
   display: grid;
   place-items: center;
   font-size: 5.5rem;
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.2) 55%, transparent 75%),
-    linear-gradient(145deg, color-mix(in srgb, var(--type-color) 22%, white), #fff5f9 55%, #f4fbff 100%);
-  border: 3px solid color-mix(in srgb, var(--type-color) 35%, white);
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--type-color) 22%, transparent);
+  background: transparent;
+  border: none;
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -889,7 +886,7 @@ textarea {
     font-size: 0.8rem;
   }
 
-  /* スマホ時の結果画面上部：左に文・右に縦長画像を維持しつつサイズを最適化 */
+  /* スマホ時の結果画面上部：左に文・右に枠なし縦長画像を維持しつつサイズを最適化 */
   .result-top {
     grid-template-columns: minmax(0, 1fr) 136px;
     gap: 12px;
@@ -913,9 +910,8 @@ textarea {
 
   .result-character {
     width: 136px;
-    height: 195px; /* ← スマホ時も縦長サイズに拡張 */
-    border-radius: 20px;
-    padding: 8px;
+    height: 195px;
+    padding: 2px;
     font-size: 3.6rem;
   }
 
