@@ -484,7 +484,7 @@ textarea {
 }
 
 /* =========================================================
-   【7. 結果画面（左：大きなタイプタイトル＆文章 ／ 右：固定枠の映え画像）】
+   【7. 結果画面（左：大きなタイプタイトル＆文章 ／ 右：縦長固定枠の映え画像）】
    ========================================================= */
 .result-top {
   display: grid;
@@ -527,7 +527,7 @@ textarea {
   color: #38465e;
 }
 
-/* 右側の画像エリア：どんな画像サイズでも絶対にレイアウトが変わらない固定枠 */
+/* 右側の画像エリア：どんな画像サイズでも絶対にレイアウトが変わらない縦長固定枠 */
 .result-character-wrap {
   width: 100%;
   display: flex;
@@ -536,7 +536,7 @@ textarea {
 
 .result-character {
   width: 240px;
-  height: 240px;
+  height: 330px; /* ← 縦長サイズに拡張（さらに長くしたい場合は 360px などに調整） */
   flex-shrink: 0;
   border-radius: 28px;
   padding: 14px;
@@ -552,7 +552,7 @@ textarea {
   overflow: hidden;
 }
 
-/* 画像がどんな縦横比・ピクセル数であっても、240×240の枠内に綺麗に収める */
+/* 画像がどんな縦横比・ピクセル数であっても、240×330の枠内に綺麗に収める */
 .result-character img {
   width: 100%;
   height: 100%;
@@ -889,7 +889,7 @@ textarea {
     font-size: 0.8rem;
   }
 
-  /* スマホ時の結果画面上部：左に文・右に画像を維持しつつサイズを最適化 */
+  /* スマホ時の結果画面上部：左に文・右に縦長画像を維持しつつサイズを最適化 */
   .result-top {
     grid-template-columns: minmax(0, 1fr) 136px;
     gap: 12px;
@@ -913,7 +913,7 @@ textarea {
 
   .result-character {
     width: 136px;
-    height: 136px;
+    height: 195px; /* ← スマホ時も縦長サイズに拡張 */
     border-radius: 20px;
     padding: 8px;
     font-size: 3.6rem;
