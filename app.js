@@ -137,7 +137,7 @@ const questions = [
 ];
 
 // ホーム画面（表紙）の背景画像パス
-const HOME_ILLUSTRATION = "images/home.png";
+const HOME_ILLUSTRATION = "images/Home.png";
 
 // =========================================================
 // 【2. 診断タイプ（A〜Hの8種類）の定義】
@@ -151,7 +151,7 @@ const types = {
     title: "にぎわい探検家",
     emoji: "🎪",
     color: "#e8682c", // 元気なオレンジ
-    image: "images/typeA.png",
+    image: "images/A.png",
     description: "人に声をかけたり、みんなを巻き込んだりする行動力が強み。人が集まる場所で、周りと協力しながら活動するのが得意そう。",
     features: ["自分から声をかけられる", "人と協力して動くのが好き", "にぎやかな場所が好き"],
     volunteer: "募金活動、地域のお祭り、スポーツイベントの運営"
@@ -161,7 +161,7 @@ const types = {
     title: "えがおの応援団",
     emoji: "😊",
     color: "#e65c94", // 明るいピンク
-    image: "images/typeB.png",
+    image: "images/B.png",
     description: "相手が楽しく過ごせることや、笑顔になることを大切にするタイプ。人と関わりながら、場を明るくする活動が向いていそう。",
     features: ["人を笑顔にするのが好き", "明るく声をかけられる", "誰かと一緒に活動するのが好き"],
     volunteer: "子どもの遊び相手、交流会、地域のイベント補助"
@@ -171,7 +171,7 @@ const types = {
     title: "まなびのサポーター",
     emoji: "📚",
     color: "#3888d8", // 知的なブルー
-    image: "images/typeC.png",
+    image: "images/C.png",
     description: "物事を整理し、相手が理解できるように順序立てて支えるのが得意なタイプ。相手のペースに合わせることが活かせそう。",
     features: ["順番に整理して考えられる", "分かるまで丁寧に説明できる", "コツコツ支えるのが好き"],
     volunteer: "学習支援、子どもの勉強サポート、教材づくり"
@@ -181,7 +181,7 @@ const types = {
     title: "アイデアのつくり手",
     emoji: "💻",
     color: "#7e63d6", // クリエイティブなパープル
-    image: "images/typeD.png",
+    image: "images/D.png",
     description: "情報や作業を整理し、必要なものを形にして支えるタイプ。裏方として準備や制作を進める活動で力を発揮できそう。",
     features: ["情報を整理するのが得意", "細かい作業に集中できる", "パソコンや制作に関心がある"],
     volunteer: "チラシ・資料づくり、広報、事務作業、動画制作"
@@ -191,7 +191,7 @@ const types = {
     title: "みどりの守り手",
     emoji: "🌱",
     color: "#389e64", // ナチュラルなグリーン
-    image: "images/typeE.png",
+    image: "images/E.png",
     description: "身近なことを丁寧に続け、環境や暮らしをよくすることに力を発揮しそう。自分のペースで取り組める活動も合いそう。",
     features: ["自然や環境に関心がある", "自分のペースで作業できる", "体を動かすことが好き"],
     volunteer: "公園や街の清掃、花壇の手入れ、自然保護活動"
@@ -201,7 +201,7 @@ const types = {
     title: "まちの文化ナビゲーター",
     emoji: "🌏",
     color: "#2297a8", // 爽やかなターコイズ
-    image: "images/typeF.png",
+    image: "images/F.png",
     description: "人や地域のことを知り、相手に分かりやすく伝えることが活かせそう。地域の魅力を紹介したり、異なる文化をつなぐ活動に向いていそう。",
     features: ["地域の魅力を伝えたい", "異なる文化に関心がある", "人の話を聞き、伝えるのが好き"],
     volunteer: "地域案内、文化交流、国際交流イベントの補助"
@@ -211,7 +211,7 @@ const types = {
     title: "そなえのサポーター",
     emoji: "🧰",
     color: "#d48817", // 頼もしいアンバー（山吹色）
-    image: "images/typeG.png",
+    image: "images/G.png",
     description: "状況を見て必要なことを考え、落ち着いて支えることが強みになりそう。安全や準備を意識して、チームで動く活動が向いていそう。",
     features: ["状況を見て行動できる", "準備や確認を大切にする", "困っている人を支えたい"],
     volunteer: "防災イベント、支援物資の整理、復興支援活動"
@@ -221,7 +221,7 @@ const types = {
     title: "こころのよりそい手",
     emoji: "🫶",
     color: "#d95b72", // やさしいローズコーラル
-    image: "images/typeH.png",
+    image: "images/H.png",
     description: "相手の気持ちや状態を考え、安心できるように支えるタイプ。相手の話を聞きながら、無理のない形で手助けすることが活かせそう。",
     features: ["相手の気持ちを考えられる", "話を落ち着いて聞ける", "人を支えることに関心がある"],
     volunteer: "福祉施設の交流補助、高齢者との交流、支援団体の活動補助"
