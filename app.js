@@ -310,9 +310,6 @@ let currentIndex = 0;
 const answers = Array(questions.length).fill(null);
 let selectedInterest = null;
 let autoNextTimer = null;
-let showChoicesTimer = null;
-
-const CHOICES_DELAY_MS = 1500;
 
 const $ = id => document.getElementById(id);
 
@@ -401,10 +398,6 @@ function renderQuestion() {
     clearTimeout(autoNextTimer);
     autoNextTimer = null;
   }
-  if (showChoicesTimer) {
-    clearTimeout(showChoicesTimer);
-    showChoicesTimer = null;
-  }
 
   const q = questions[currentIndex];
 
@@ -415,9 +408,10 @@ function renderQuestion() {
 
   updateBackgroundIllustration(q.illustration);
 
+  // 4つの選択肢ボタンを生成（ディレイなしで即座に表示）
   const choicesWrap = $("choices");
   choicesWrap.innerHTML = "";
-  choicesWrap.classList.add("choices-hidden");
+  choicesWrap.classList.remove("choices-hidden");
 
   q.choices.forEach((choice, index) => {
     const b = document.createElement("button");
@@ -461,10 +455,6 @@ function renderQuestion() {
 
     choicesWrap.appendChild(b);
   });
-
-  showChoicesTimer = setTimeout(() => {
-    choicesWrap.classList.remove("choices-hidden");
-  }, CHOICES_DELAY_MS);
 }
 
 // =========================================================
@@ -705,10 +695,6 @@ $("header-back-btn").addEventListener("click", () => {
   if (autoNextTimer) {
     clearTimeout(autoNextTimer);
     autoNextTimer = null;
-  }
-  if (showChoicesTimer) {
-    clearTimeout(showChoicesTimer);
-    showChoicesTimer = null;
   }
 
   if (!$("quiz-screen").classList.contains("hidden")) {
